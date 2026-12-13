@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script>window.claude=window.claude||{use:async function(){return null}};var claude=window.claude;</script><style>#dlPpt,[data-ppt]{display:none!important}</style><script>(function(){var R="https://github.com/mmnn88-crypto/mmnn88-crypto.github.io/releases/download/offline/",D="l1ws";document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#dlOff,[data-off],[data-dl]");if(!b)return;var n=b.id==="dlOff"?D+".html":(b.dataset.off?"hub-"+b.dataset.off+".html":"hub-"+b.dataset.dl+".zip");e.preventDefault();e.stopImmediatePropagation();location.href=R+n;},true);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورقة عمل تفاعلية — الدرس 1: التعريف بعلم التفسير ونشأته</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{--em:#0E5A4A;--em2:#0B3D33;--em3:#E3EFE9;--iv:#FBF7EE;--gold:#B8913A;--gold2:#8A6A22;--gold3:#F1E4C3;--ink:#1F2B28;--soft:#55635F;--bad:#9C3B2E;--badbg:#F7E4DF;--ok:#1E6B45;--okbg:#DDF0E4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',Tahoma,sans-serif;background:#EDE6D6;color:var(--ink);font-size:18px;line-height:1.8}
+button,select,input,textarea{font-family:inherit;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px 90px}
+.sheet{background:var(--iv);border-radius:16px;padding:28px 30px;position:relative;box-shadow:0 6px 24px rgba(11,61,51,.12)}
+.sheet::before{content:"";position:absolute;inset:8px;border:2px solid rgba(184,145,58,.4);border-radius:10px;pointer-events:none}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:2px solid var(--gold3);padding-bottom:14px;margin-bottom:14px}
+header img{height:72px}
+.hd p{font-size:15px;color:var(--soft);line-height:1.6}
+h1{font-family:'Noto Kufi Arabic',sans-serif;font-size:24px;color:var(--em2);line-height:1.5}
+h2{font-family:'Noto Kufi Arabic',sans-serif;font-size:20px;color:#fff;background:var(--em);border-radius:12px;padding:8px 16px;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h2 small{font-family:'Tajawal';font-size:14px;background:var(--gold3);color:var(--gold2);border-radius:20px;padding:2px 12px;white-space:nowrap}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.meta label{font-size:15px;color:var(--soft)}
+input[type=text],textarea,select{width:100%;border:1.5px solid #DCCFB2;border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink)}
+textarea{resize:vertical;min-height:70px}
+.msg{background:var(--gold3);border-radius:14px;padding:14px 18px;font-size:18px;color:#4A3A12}
+.task{background:#fff;border:1.5px solid #E6DCC6;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.task .tt{font-weight:700;color:var(--em2);margin-bottom:6px}
+.lvl{font-size:13px;border-radius:20px;padding:1px 10px;margin-inline-start:6px;background:var(--em3);color:var(--em);font-weight:700}
+.lvl.g{background:var(--gold3);color:var(--gold2)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.b{border:0;border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer}
+.b.chk{background:var(--em);color:#fff}.b.mod{background:var(--gold);color:#fff}.b.re{background:#fff;color:var(--em);border:1.5px solid var(--em)}
+.b:disabled{opacity:.45;cursor:not-allowed}
+.fb{font-size:16px;margin-top:6px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.model{display:none;background:var(--okbg);border-right:6px solid var(--ok);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:16px}
+.model.show{display:block}
+.opt{display:block;margin:4px 0;padding:6px 10px;border-radius:8px;border:1.5px solid transparent;cursor:pointer}
+.opt input{margin-inline-end:8px}
+.opt.right{background:var(--okbg);border-color:var(--ok)}.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+td,th{border:1px solid #E2D6B8;padding:8px 10px;vertical-align:top;text-align:right}
+th{background:var(--em3);font-size:16px;color:var(--em2)}
+td.ok select{border-color:var(--ok);background:var(--okbg)}td.no select{border-color:var(--bad);background:var(--badbg)}
+.tf{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed #E2D6B8}
+.tf .btns{display:flex;gap:6px;flex:none}
+.tf button{border:1.5px solid var(--em);background:#fff;color:var(--em);border-radius:8px;padding:3px 12px;cursor:pointer;font-weight:700}
+.tf.ok{background:var(--okbg)}.tf.no{background:var(--badbg)}
+.tf .why{display:none;font-size:15px;color:#3A2A12}.tf.ok .why,.tf.no .why{display:block}
+.ai{background:#F4F1EA;border:1.5px dashed #9AA8A4;border-radius:12px;padding:12px 16px;font-size:17px}
+.ai mark{background:none}
+.err-pick label{display:block;padding:4px 8px;border-radius:8px}
+.err-pick label.ok{background:var(--okbg)}.err-pick label.no{background:var(--badbg)}
+.ayah{background:#fff;border:1.5px solid #D9C68F;border-radius:12px;padding:10px;text-align:center}
+.ayah img{max-width:100%;height:auto}
+.rate{display:flex;gap:6px;flex-wrap:wrap}
+.rate label{border:1.5px solid #DCCFB2;border-radius:20px;padding:2px 12px;cursor:pointer;font-size:15px}
+.rate input{display:none}.rate input:checked+span{font-weight:700;color:var(--em)}
+#progress{position:fixed;bottom:0;left:0;right:0;background:var(--em2);color:#F3EBD8;padding:10px 16px;display:flex;align-items:center;gap:14px;z-index:5}
+#progress .barw{flex:1;height:12px;background:#174D42;border-radius:10px;overflow:hidden}
+#progress .barw i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+#progress span{font-family:'Noto Kufi Arabic',sans-serif;font-size:14px;white-space:nowrap}
+.slideref{font-size:13px;color:var(--soft)}
+@media (max-width:640px){.meta{grid-template-columns:1fr}.sheet{padding:20px 16px}h2{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="sheet">
+<header>
+  <div class="hd"><p>المملكة العربية السعودية · وزارة التعليم</p><p>ثانوية طيبة الأولى</p><p>المقرر: القرآن الكريم وتفسيره · الصف الأول الثانوي</p><p>المعلمة: منيرة المناع</p></div>
+  <img src="img/moe-logo.png" alt="شعار وزارة التعليم" decoding="async">
+</header>
+<h1>ورقة عمل: التعريف بعلم التفسير ونشأته</h1>
+<p class="slideref">الوحدة الأولى: مقدمة في التفسير · الدرس 1 · الآية المحورية: سورة النحل (44)</p>
+<div class="meta"><div><label>اسم الطالبة</label><input type="text" id="sname"></div><div><label>الشعبة</label><input type="text" id="sclass"></div></div>
+<div class="msg">ابنتي الغالية، أقبلي على كتاب الله بقلب حاضر وعقل متدبر، وتأملي آياته، وابحثي عن هداياته، واجعلي ما تتعلمينه نورًا ينعكس على سلوكك وحياتك.</div>
+
+<!-- AXIS 1 -->
+<h2>المحور الأول: أفهم المفردات <small>العرض: الشريحتان 8 و 9</small></h2>
+<div class="task" data-item>
+  <p class="tt">س1. طابقي كل مفردة بمعناها الصحيح: <span class="lvl">فهم أساسي</span></p>
+  <table id="t1"><tr><th style="width:38%">المفردة</th><th>المعنى</th></tr>
+    <tr><td>الذِّكْر</td><td data-a="1"><select><option value="">اختاري…</option></select></td></tr>
+    <tr><td>التفسير اصطلاحًا</td><td data-a="2"><select><option value="">اختاري…</option></select></td></tr>
+    <tr><td>التدوين</td><td data-a="3"><select><option value="">اختاري…</option></select></td></tr>
+    <tr><td>التلقّي</td><td data-a="4"><select><option value="">اختاري…</option></select></td></tr>
+    <tr><td>المأثور</td><td data-a="5"><select><option value="">اختاري…</option></select></td></tr>
+  </table>
+  <div class="tools"><button class="b chk" data-check="t1">تحقّقي</button><button class="b mod" data-model="m1" disabled>إظهار الإجابة النموذجية</button><button class="b re" data-retry="t1">إعادة المحاولة</button></div>
+  <p class="fb" id="t1fb"></p>
+  <div class="model" id="m1">الذكر: القرآن الكريم · التفسير اصطلاحًا: بيان معاني القرآن الكريم · التدوين: كتابة العلم وجمعه في المؤلفات · التلقي: أخذ العلم مشافهةً من المعلّم · المأثور: المروي عن النبي ﷺ أو الصحابة أو التابعين.</div>
+</div>
+<div class="task" data-item>
+  <p class="tt">س2. أكملي المعنى: التفسير في اللغة مصدر الفعل «فسّر»، وهو يدل على <select id="c2" style="width:auto;display:inline-block"><option value="">…</option><option value="x">الحفظ والترديد</option><option value="ok">الكشف والبيان والإظهار</option><option value="y">الكتابة والتدوين</option></select> <span class="lvl">فهم أساسي</span></p>
+  <div class="tools"><button class="b chk" data-check="c2">تحقّقي</button><button class="b mod" data-model="m2" disabled>إظهار الإجابة النموذجية</button></div>
+  <p class="fb" id="c2fb"></p>
+  <div class="model" id="m2">الكشف والبيان والإظهار، ولذلك سُمّي بيان معاني القرآن تفسيرًا؛ لأنه يكشف المعنى ويُظهره.</div>
+</div>
+<div class="task" data-item>
+  <p class="tt">س3. معنى «لِتُبَيِّنَ» في آية النحل (44): <span class="lvl">فهم أساسي</span></p>
+  <div class="mcq" id="q3" data-a="b">
+    <label class="opt"><input type="radio" name="q3" value="a">لتقرأ على الناس فقط</label>
+    <label class="opt"><input type="radio" name="q3" value="b">لتوضّح وتشرح للناس ما أُنزل إليهم</label>
+    <label class="opt"><input type="radio" name="q3" value="c">لتكتب القرآن في المصاحف</label>
+  </div>
+  <div class="tools"><button class="b chk" data-check="q3">تحقّقي</button><button class="b mod" data-model="m3" disabled>إظهار الإجابة النموذجية</button><button class="b re" data-retry="q3">إعادة المحاولة</button></div>
+  <p class="fb" id="q3fb"></p>
+  <div class="model" id="m3">لتوضّح وتشرح؛ فالبيان هو التفسير، والنبي ﷺ أول من فسّر القرآن.</div>
+</div>
+
+<!-- AXIS 2 -->
+<h2>المحور الثاني: أتأمّل وأحلّل <small>العرض: الشرائح 11–15</small></h2>
+<div class="task" data-item>
+  <p class="tt">س4. ضعي علامة (صح) أو (خطأ): <span class="lvl">فهم وتحليل</span></p>
+  <div id="tf4">
+    <div class="tf" data-a="t"><div><p>مرّ علم التفسير بمرحلتين رئيستين، في كل منهما فترتان.</p><p class="why">صحيح: مرحلة الفهم والتلقي، ثم مرحلة الكتابة والتدوين.</p></div><div class="btns"><button data-v="t">صح</button><button data-v="f">خطأ</button></div></div>
+    <div class="tf" data-a="f"><div><p>تفسير مجاهد من مؤلفات الفترة الثانية (الاستقلال).</p><p class="why">خطأ: هو من الفترة الأولى من مرحلة التدوين (بداية الجمع والكتابة).</p></div><div class="btns"><button data-v="t">صح</button><button data-v="f">خطأ</button></div></div>
+    <div class="tf" data-a="t"><div><p>التفسير بالمأثور أعلى طرق التفسير منزلة.</p><p class="why">صحيح، ويليه التفسير بالرأي المحمود.</p></div><div class="btns"><button data-v="t">صح</button><button data-v="f">خطأ</button></div></div>
+    <div class="tf" data-a="f"><div><p>كل ما رُوي في التفسير بالمأثور يصح الاحتجاج به دون شروط.</p><p class="why">خطأ: يُشترط مثلًا صحة الإسناد في السنة، وعدم وجود مخالف من الصحابة، وإجماع التابعين.</p></div><div class="btns"><button data-v="t">صح</button><button data-v="f">خطأ</button></div></div>
+  </div>
+</div>
+<div class="task" data-item>
+  <p class="tt">س5. لماذا شقّ على الصحابة قوله تعالى في سورة الأنعام: <span class="lvl">تحليل</span></p>
+  <div class="ayah"><img src="img/anam82.png" alt="قوله تعالى: الذين آمنوا ولم يلبسوا إيمانهم بظلم أولئك لهم الأمن وهم مهتدون" decoding="async"></div>
+  <p style="margin-top:6px">وكيف أزال النبي ﷺ هذا الإشكال؟</p>
+  <textarea data-w="m5" placeholder="اكتبي إجابتك هنا…"></textarea>
+  <div class="tools"><button class="b mod" data-model="m5" disabled>إظهار الإجابة النموذجية</button></div>
+  <div class="model" id="m5">فهموا الظلم بمعناه العام الذي يشمل كل معصية، وكلٌّ يظلم نفسه أحيانًا. فبيّن النبي ﷺ أن المراد بالظلم الشرك، مستدلًا بآية لقمان (13) في وصف الشرك بأنه ظلم عظيم (رواه البخاري 3429)، فهذا تفسير للقرآن بالقرآن وبالسنة.</div>
+</div>
+<div class="task" data-item>
+  <p class="tt">س6. استنتجي العلاقة بين اتساع رقعة العالم الإسلامي واتساع حركة التأليف في التفسير. <span class="lvl g">استنتاج</span></p>
+  <textarea data-w="m6" placeholder="اكتبي إجابتك هنا…"></textarea>
+  <div class="tools"><button class="b mod" data-model="m6" disabled>إظهار الإجابة النموذجية</button></div>
+  <div class="model" id="m6">دخل في الإسلام عرب وعجم كثيرون لا يُحيطون باللغة وظروف التنزيل، فاحتاجوا إلى بيان معاني القرآن، فنشأت حركة علمية حول الصحابة في مكة والمدينة والعراق، مهّدت لتأليف كتب مستقلة، حتى صار التفسير علمًا قائمًا بذاته.</div>
+</div>
+
+<!-- AXIS 3 -->
+<h2>المحور الثالث: أستدلّ وأستنبط <small>العرض: الشريحة 10</small></h2>
+<div class="task" data-item>
+  <div class="ayah"><img src="img/nahl44.png" alt="قوله تعالى: وأنزلنا إليك الذكر لتبين للناس ما نزل إليهم ولعلهم يتفكرون" decoding="async"><p class="slideref">[النحل: 44]</p></div>
+  <p class="tt" style="margin-top:8px">س7. من الآية السابقة: <span class="lvl g">استدلال واستنباط</span></p>
+  <table><tr><th style="width:30%">المطلوب</th><th>إجابتي</th></tr>
+    <tr><td>هداية مستنبطة</td><td><textarea data-w="m7" rows="2"></textarea></td></tr>
+    <tr><td>موضع الدليل من الآية</td><td><textarea data-w="m7" rows="2"></textarea></td></tr>
+    <tr><td>وجه الاستدلال</td><td><textarea data-w="m7" rows="2"></textarea></td></tr>
+  </table>
+  <div class="tools"><button class="b mod" data-model="m7" disabled>إظهار الإجابة النموذجية</button></div>
+  <div class="model" id="m7"><b>الهداية:</b> السنة النبوية مبيِّنة للقرآن، فهي مصدر من مصادر تفسيره. <b>الدليل:</b> كلمة «لِتُبَيِّنَ» في آية النحل (44). <b>وجه الاستدلال:</b> كلّف الله نبيه ﷺ ببيان القرآن، وبيانه ﷺ قولًا وفعلًا هو السنة، فوجب الرجوع إليها في فهم القرآن. (وتُقبل هداية: الغاية من فهم القرآن التفكّر والاهتداء، كما في ختام الآية.)</div>
+</div>
+
+<!-- AXIS 4 -->
+<h2>المحور الرابع: أعيش بالقرآن <small>العرض: الشريحة 18</small></h2>
+<div class="task" data-item>
+  <p>كانت ريم تتلو وردها، فاستوقفها معنى آية. بحثت في الإنترنت، فظهر لها حساب مجهول يفسّر الآيات بآرائه الشخصية دون مصدر، وأعجبها كلامه فأرادت نشره لصديقاتها.</p>
+  <p class="tt">س8. حلّلي الموقف: <span class="lvl">تطبيق</span></p>
+  <table><tr><th style="width:30%">العنصر</th><th>إجابتي</th></tr>
+    <tr><td>المشكلة</td><td><textarea data-w="m8" rows="2"></textarea></td></tr>
+    <tr><td>الهداية المناسبة من الدرس</td><td><textarea data-w="m8" rows="2"></textarea></td></tr>
+    <tr><td>الدليل</td><td><textarea data-w="m8" rows="2"></textarea></td></tr>
+    <tr><td>الحل</td><td><textarea data-w="m8" rows="2"></textarea></td></tr>
+    <tr><td>الأثر المتوقع</td><td><textarea data-w="m8" rows="2"></textarea></td></tr>
+  </table>
+  <div class="tools"><button class="b mod" data-model="m8" disabled>إظهار الإجابة النموذجية</button></div>
+  <div class="model" id="m8"><b>المشكلة:</b> أخذ التفسير من مصدر مجهول ونشره دون تثبّت. <b>الهداية:</b> التفسير المقبول ما التزم صاحبه الضوابط، والرأي الصادر عن جهل أو هوى مذموم. <b>الدليل:</b> آية الأنعام (21) في ذم الافتراء على الله، وستُدرس في الدرس الثاني؛ أو آية النحل (44): البيان مهمة النبي ﷺ ومن تبعه بعلم. <b>الحل:</b> الرجوع إلى تفسير موثوق، مثل تفسير ابن كثير أو السعدي، عبر مصادر رقمية معتمدة كتطبيق «آيات» أو إصدارات مجمع الملك فهد أو «مصحف مدرستي»، وسؤال المعلمة. <b>الأثر:</b> فهم صحيح لكلام الله، وحماية لها ولصديقاتها من نشر الخطأ.</div>
+</div>
+
+<!-- AXIS 5 -->
+<h2>المحور الخامس: أتحدّى الذكاء الاصطناعي <small>العرض: الشريحة 16</small></h2>
+<div class="task" data-item>
+  <p class="tt">س9. سُئل برنامج ذكاء اصطناعي: «متى نشأ علم التفسير؟ وما مراحله؟» فأجاب إجابة افتراضية: <span class="lvl g">تفكير ناقد</span></p>
+  <div class="ai">«نشأ علم التفسير بعد وفاة النبي ﷺ، إذ لم يكن النبي يفسّر القرآن لأصحابه. وقد مرّ بمرحلة واحدة هي مرحلة التدوين، وكان أول من دوّنه ابن كثير. ومن مصادر التفسير بالمأثور أقوال الصحابة والتابعين.»</div>
+  <p style="margin-top:8px">حدّدي العبارات الخاطئة (يمكن اختيار أكثر من عبارة):</p>
+  <div class="err-pick" id="e9">
+    <label data-a="1"><input type="checkbox"> نشأ بعد وفاة النبي ﷺ، ولم يكن يفسّر القرآن لأصحابه.</label>
+    <label data-a="1"><input type="checkbox"> مرّ بمرحلة واحدة هي التدوين.</label>
+    <label data-a="1"><input type="checkbox"> أول من دوّنه ابن كثير.</label>
+    <label data-a="0"><input type="checkbox"> من مصادر التفسير بالمأثور أقوال الصحابة والتابعين.</label>
+  </div>
+  <div class="tools"><button class="b chk" data-check="e9">تحقّقي</button><button class="b re" data-retry="e9">إعادة المحاولة</button></div>
+  <p class="fb" id="e9fb"></p>
+  <p style="margin-top:8px">أعيدي كتابة الإجابة صحيحة، مستندة إلى الآية والدرس:</p>
+  <textarea data-w="m9" placeholder="اكتبي التصحيح هنا…"></textarea>
+  <div class="tools"><button class="b mod" data-model="m9" disabled>إظهار الإجابة النموذجية</button></div>
+  <div class="model" id="m9">نشأ التفسير في عهد النبي ﷺ؛ فهو أول من بيّن القرآن، كما تدل عليه آية النحل (44). ومرّ بمرحلتين: الفهم والتلقي (عهد النبي ﷺ ثم عهد الصحابة)، ثم الكتابة والتدوين (بداية الجمع، ثم الاستقلال على أيدي علماء كالطبري وابن أبي حاتم). وابن كثير متأخر، فقد توفي سنة 774هـ. أما عبارة «أقوال الصحابة والتابعين من مصادر المأثور» فصحيحة.</div>
+</div>
+
+<!-- GROUP -->
+<h2>نشاط المجموعة: خريطة رحلة التفسير <small>العرض: الشريحة 17</small></h2>
+<div class="task" data-item>
+  <p class="tt">س10. دوّني ما توصلت إليه مجموعتك: <span class="lvl">تعاوني</span></p>
+  <table><tr><th style="width:28%">الفترة</th><th>سمة</th><th>عَلَم أو كتاب</th></tr>
+    <tr><td>عهد النبي ﷺ</td><td><input type="text" data-w="m10"></td><td><input type="text" data-w="m10"></td></tr>
+    <tr><td>عهد الصحابة</td><td><input type="text" data-w="m10"></td><td><input type="text" data-w="m10"></td></tr>
+    <tr><td>بداية الجمع والكتابة</td><td><input type="text" data-w="m10"></td><td><input type="text" data-w="m10"></td></tr>
+    <tr><td>الاستقلال علمًا قائمًا بذاته</td><td><input type="text" data-w="m10"></td><td><input type="text" data-w="m10"></td></tr>
+  </table>
+  <div class="tools"><button class="b mod" data-model="m10" disabled>إظهار الإجابة النموذجية</button></div>
+  <div class="model" id="m10">عهد النبي ﷺ: يبيّن ما أشكل على الصحابة؛ مثال: تفسير الظلم بالشرك · عهد الصحابة: لا يتجاوزون عشر آيات حتى يتعلموا ما فيها من العلم والعمل؛ ابن عباس، ابن مسعود، أُبيّ بن كعب · بداية الجمع: جمعه مع الحديث أو في مؤلفات مستقلة؛ شعبة، وكيع، سفيان بن عيينة، تفسير مجاهد · الاستقلال: تفسير كل آية مرتبًا حسب المصحف؛ الطبري، ابن أبي حاتم.</div>
+</div>
+
+<!-- AXIS 6 -->
+<h2>المحور السادس: بصمة آية <small>العرض: الشريحة 20</small></h2>
+<div class="task" data-item>
+  <p class="tt">س11. الهداية التي تأثّرتُ بها من الدرس:</p>
+  <textarea data-w="m11" rows="2"></textarea>
+  <p class="tt" style="margin-top:8px">السلوك العملي الذي ألتزم بتطبيقه هذا الأسبوع:</p>
+  <textarea data-w="m11" rows="2"></textarea>
+</div>
+
+<h2>تقويمي الذاتي <small>مرتبط بأهداف الدرس (الشريحة 5)</small></h2>
+<div class="task" data-item id="self">
+  <table><tr><th>الهدف</th><th style="width:44%">مستواي</th></tr>
+    <tr><td>أعرّف التفسير لغة واصطلاحًا.</td><td class="rate"><label><input type="radio" name="r1"><span>متقنة</span></label><label><input type="radio" name="r1"><span>جيد</span></label><label><input type="radio" name="r1"><span>أحتاج دعمًا</span></label></td></tr>
+    <tr><td>أقسّم نشأة التفسير إلى مراحلها وفتراتها.</td><td class="rate"><label><input type="radio" name="r2"><span>متقنة</span></label><label><input type="radio" name="r2"><span>جيد</span></label><label><input type="radio" name="r2"><span>أحتاج دعمًا</span></label></td></tr>
+    <tr><td>أقارن بين التفسير بالمأثور والتفسير بالرأي.</td><td class="rate"><label><input type="radio" name="r3"><span>متقنة</span></label><label><input type="radio" name="r3"><span>جيد</span></label><label><input type="radio" name="r3"><span>أحتاج دعمًا</span></label></td></tr>
+    <tr><td>أنقد معلومة وأتحقق منها من مصدر موثوق.</td><td class="rate"><label><input type="radio" name="r4"><span>متقنة</span></label><label><input type="radio" name="r4"><span>جيد</span></label><label><input type="radio" name="r4"><span>أحتاج دعمًا</span></label></td></tr>
+  </table>
+</div>
+<p class="slideref" style="margin-top:14px">تنبيه: إجاباتك محفوظة على هذا الجهاز فقط ما دامت الصفحة مفتوحة. صوّري الصفحة أو انسخي إجاباتك قبل الإغلاق إذا طلبت المعلمة ذلك.</p>
+</div></div>
+
+<div id="progress"><span>إنجازي</span><div class="barw"><i></i></div><span id="pct">0 من 11</span></div>
+
+<script>
+(function(){
+  const meanings={1:'القرآن الكريم',2:'بيان معاني القرآن الكريم',3:'كتابة العلم وجمعه في المؤلفات',4:'أخذ العلم وفهمه مشافهةً من المعلّم',5:'المروي عن النبي ﷺ أو الصحابة أو التابعين'};
+  const order=[3,1,5,2,4];
+  document.querySelectorAll('#t1 select').forEach(s=>order.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=meanings[k];s.appendChild(o);}));
+  const items=[...document.querySelectorAll('[data-item]')].filter(t=>t.id!=='self');
+  const done=new Set();
+  function mark(el){const t=el.closest('[data-item]'); if(t&&t.id!=='self'){done.add(items.indexOf(t));} upd();}
+  function upd(){const n=done.size; document.querySelector('#progress i').style.width=(n/items.length*100)+'%'; document.getElementById('pct').textContent=n+' من '+items.length;}
+  function enableModel(id){const b=document.querySelector('[data-model="'+id+'"]'); if(b) b.disabled=false;}
+  function fb(id,ok,txt){const f=document.getElementById(id+'fb'); f.className='fb '+(ok?'ok':'no'); f.textContent=txt;}
+  document.addEventListener('click',e=>{
+    const c=e.target.closest('[data-check]');
+    if(c){const id=c.dataset.check;
+      if(id==='t1'){let ok=0,all=0,empty=0; document.querySelectorAll('#t1 td[data-a]').forEach(td=>{const v=td.querySelector('select').value; all++; if(!v){empty++;td.className='';return;} const r=v===td.dataset.a; td.className=r?'ok':'no'; if(r) ok++;}); if(empty===all){fb('t1',false,'اختاري المعاني أولًا.');return;} fb('t1',ok===all,ok===all?'أحسنتِ! جميع المطابقات صحيحة.':'صحيح: '+ok+' من '+all+'. راجعي المعاني المظللة بالأحمر وحاولي مرة أخرى.'); enableModel('m1'); mark(c);}
+      if(id==='c2'){const v=document.getElementById('c2').value; if(!v){fb('c2',false,'اختاري الكلمة المناسبة.');return;} fb('c2',v==='ok',v==='ok'?'إجابة صحيحة.':'ليست صحيحة: تذكّري أن التفسير يكشف المعنى.'); enableModel('m2'); mark(c);}
+      if(id==='q3'){const m=document.getElementById('q3'); const s=m.querySelector('input:checked'); if(!s){fb('q3',false,'اختاري إجابة.');return;} m.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong')); const r=s.value===m.dataset.a; s.closest('.opt').classList.add(r?'right':'wrong'); fb('q3',r,r?'إجابة صحيحة.':'ليست الإجابة الصحيحة؛ تأملي كلمة «لتبيّن».'); enableModel('m3'); mark(c);}
+      if(id==='e9'){let ok=0; const ls=[...document.querySelectorAll('#e9 label')]; ls.forEach(l=>{const ch=l.querySelector('input').checked; const r=(ch?'1':'0')===l.dataset.a; l.className=r?'ok':'no'; if(r) ok++;}); fb('e9',ok===ls.length,ok===ls.length?'أحسنتِ! حدّدتِ الأخطاء الثلاثة، وأبقيتِ العبارة الصحيحة.':'راجعي العبارات المظللة بالأحمر.'); mark(c);}
+    }
+    const r=e.target.closest('[data-retry]');
+    if(r){const id=r.dataset.retry;
+      if(id==='t1'){document.querySelectorAll('#t1 td[data-a]').forEach(td=>{td.className='';td.querySelector('select').value='';});}
+      if(id==='q3'){document.querySelectorAll('#q3 .opt').forEach(o=>{o.classList.remove('right','wrong');o.querySelector('input').checked=false;});}
+      if(id==='e9'){document.querySelectorAll('#e9 label').forEach(l=>{l.className='';l.querySelector('input').checked=false;});}
+      const f=document.getElementById(id+'fb'); if(f) f.textContent='';
+    }
+    const m=e.target.closest('[data-model]');
+    if(m&&!m.disabled){const box=document.getElementById(m.dataset.model); const on=box.classList.toggle('show'); m.textContent=on?'إخفاء الإجابة النموذجية':'إظهار الإجابة النموذجية';}
+    const tfb=e.target.closest('.tf button');
+    if(tfb){const row=tfb.closest('.tf'); row.classList.remove('ok','no'); row.classList.add(tfb.dataset.v===row.dataset.a?'ok':'no'); mark(tfb);}
+  });
+  // written answers: model answer unlocks after the student writes something
+  document.addEventListener('input',e=>{const w=e.target.dataset&&e.target.dataset.w; if(w&&e.target.value.trim().length>=3){enableModel(w); mark(e.target);}});
+  upd();
+})();
+</script>
+</body>
+</html>

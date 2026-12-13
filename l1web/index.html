@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script>window.claude=window.claude||{use:async function(){return null}};var claude=window.claude;</script><style>#dlPpt,[data-ppt]{display:none!important}</style><script>(function(){var R="https://github.com/mmnn88-crypto/mmnn88-crypto.github.io/releases/download/offline/",D="l1web";document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#dlOff,[data-off],[data-dl]");if(!b)return;var n=b.id==="dlOff"?D+".html":(b.dataset.off?"hub-"+b.dataset.off+".html":"hub-"+b.dataset.dl+".zip");e.preventDefault();e.stopImmediatePropagation();location.href=R+n;},true);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 1: التعريف بعلم التفسير ونشأته — عرض تفاعلي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --em:#0E5A4A; --em2:#0B3D33; --em3:#E3EFE9; --iv:#FBF7EE; --iv2:#F3ECDD;
+  --gold:#B8913A; --gold2:#8A6A22; --gold3:#F1E4C3; --ink:#1F2B28; --soft:#55635F;
+  --bad:#9C3B2E; --badbg:#F7E4DF; --ok:#1E6B45; --okbg:#DDF0E4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#E9E2D2;font-family:'Tajawal',Tahoma,sans-serif;color:var(--ink);overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+#viewport{position:fixed;inset:0 0 64px 0;display:flex;align-items:center;justify-content:center}
+#stage{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--iv);border-radius:18px;overflow-x:hidden;overflow-y:auto;padding:56px 72px 64px;display:none;flex-direction:column;box-shadow:0 10px 40px rgba(11,61,51,.18)}
+.slide.on{display:flex;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.slide.dark{background:var(--em2);color:#F3EBD8}
+.slide::before{content:"";position:absolute;inset:14px;border:2px solid rgba(184,145,58,.35);border-radius:12px;pointer-events:none}
+.orn{position:absolute;pointer-events:none;opacity:.14}
+h1{font-family:'Noto Kufi Arabic',Tahoma,sans-serif;font-size:58px;line-height:1.45;font-weight:800}
+h2{font-family:'Noto Kufi Arabic',Tahoma,sans-serif;font-size:42px;line-height:1.4;font-weight:800;color:var(--em2);margin-bottom:22px}
+.dark h2{color:#F3EBD8}
+h3{font-family:'Noto Kufi Arabic',Tahoma,sans-serif;font-size:27px;line-height:1.45;font-weight:700;color:var(--em2);margin-bottom:6px}
+.dark h3{color:#F3EBD8}
+p,li{font-size:25px;line-height:1.75}
+.eyebrow{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.chip{font-family:'Noto Kufi Arabic',sans-serif;font-size:18px;font-weight:700;background:var(--gold3);color:var(--gold2);padding:5px 16px;border-radius:30px}
+.chip.em{background:var(--em3);color:var(--em)}
+.chip.t{background:#fff;color:var(--soft);border:1px solid #E2D8C2}
+.dark .chip.t{background:transparent;color:#CFE0DA;border-color:#2E6B5F}
+.row{display:flex;gap:28px}
+.col{display:flex;flex-direction:column;gap:18px}
+.grow{flex:1;min-width:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1.5px solid #E6DCC6;border-radius:18px;padding:22px 26px}
+.card.em{background:var(--em);border-color:var(--em);color:#F3EBD8}
+.card.em h3{color:#fff}
+.card.gold{background:var(--gold3);border-color:#E2CC92}
+.card.soft{background:var(--iv2)}
+.card p{font-size:23px}
+.n{font-family:'Noto Kufi Arabic',sans-serif;font-weight:800;color:var(--gold);font-size:30px;line-height:1}
+.ayah{background:#fff;border:2px solid #D9C68F;border-radius:20px;padding:22px 30px;text-align:center;position:relative}
+.ayah img{max-width:100%;height:auto;display:block;margin:0 auto}
+.ayah .ref{font-size:19px;color:var(--soft);margin-top:6px}
+.src{font-size:18px;color:var(--soft)}
+.dark .src{color:#B9CEC7}
+/* reveal */
+.reveal-btn{font-family:'Noto Kufi Arabic',sans-serif;font-size:19px;font-weight:700;background:var(--em);color:#fff;border:0;border-radius:12px;padding:10px 22px;align-self:flex-start}
+.reveal-btn.alt{background:#fff;color:var(--em);border:2px solid var(--em)}
+.reveal-btn.g{background:var(--gold);}
+.ans{display:none;background:var(--okbg);border-right:8px solid var(--ok);border-radius:14px;padding:16px 22px;margin-top:10px}
+.ans.show{display:block;animation:in .35s ease both}
+.ans p,.ans li{font-size:22px;color:#173F2C}
+.ans b.l{font-family:'Noto Kufi Arabic',sans-serif;color:var(--ok);font-size:18px;display:block;margin-bottom:2px}
+.hint{display:none;background:var(--gold3);border-radius:12px;padding:12px 18px;margin-top:8px}
+.hint.show{display:block}
+.hint p{font-size:21px}
+.q{font-size:27px;font-weight:700;line-height:1.6;color:var(--em2)}
+.dark .q{color:#fff}
+/* photo */
+.photo{border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,#D9CBA6,#EFE6D1)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .ph{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:20px;color:var(--gold2);font-family:'Noto Kufi Arabic',sans-serif}
+.photo.missing img{display:none}.photo.missing .ph{display:flex}
+.cap{font-size:17px;color:var(--soft);margin-top:6px}
+/* mcq */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.opt{font-family:inherit;font-size:22px;text-align:right;background:#fff;border:2px solid #E2D8C2;border-radius:14px;padding:12px 18px;color:var(--ink)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.fb{font-size:20px;margin-top:6px;min-height:30px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+/* match */
+.match{display:grid;grid-template-columns:1fr 1.6fr;gap:14px 36px;margin-top:6px}
+.mi{font-family:inherit;font-size:21px;background:#fff;border:2px solid #E2D8C2;border-radius:12px;padding:10px 16px;text-align:right;color:var(--ink)}
+.mi.sel{border-color:var(--gold);background:var(--gold3)}
+.mi.done{background:var(--okbg);border-color:var(--ok);cursor:default}
+.mi.err{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+/* agree */
+.stmt{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid #E2D8C2;border-radius:14px;padding:12px 16px}
+.stmt p{font-size:22px;flex:1}
+.stmt .bt{display:flex;gap:8px}
+.stmt button{font-size:17px;font-weight:700;border-radius:10px;padding:8px 14px;border:2px solid var(--em);background:#fff;color:var(--em)}
+.stmt.ok{border-color:var(--ok);background:var(--okbg)}.stmt.no{border-color:var(--bad);background:var(--badbg)}
+.stmt .why{display:none;font-size:19px;color:#3A2A12;margin-top:4px}
+.stmt.ok .why,.stmt.no .why{display:block}
+/* table */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:22px;background:#fff;border-radius:16px;overflow:hidden;border:1.5px solid #E2D8C2}
+th{background:var(--em);color:#fff;font-family:'Noto Kufi Arabic',sans-serif;font-size:21px;padding:12px 16px;text-align:right}
+td{padding:11px 16px;border-top:1px solid #EDE5D3;vertical-align:top;line-height:1.6}
+tr:nth-child(odd) td{background:#FBF8F1}
+/* rules */
+.rule{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:16px;padding:16px 18px;border:1.5px solid #E6DCC6}
+.rule .ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--em3);display:flex;align-items:center;justify-content:center}
+.rule p{font-size:21px;line-height:1.6}
+.rule b{font-family:'Noto Kufi Arabic',sans-serif;font-size:21px;color:var(--em2)}
+/* timer */
+.timer{font-family:'Noto Kufi Arabic',sans-serif;font-size:64px;font-weight:800;color:var(--em2);text-align:center;line-height:1.1}
+.timer.end{color:var(--bad)}
+/* bottom bar */
+#bar{position:fixed;left:0;right:0;bottom:0;height:64px;background:var(--em2);display:flex;align-items:center;gap:10px;padding:0 16px;color:#E8F1EC}
+#bar button{background:#174D42;color:#F3EBD8;border:0;border-radius:10px;padding:9px 14px;font-size:16px;font-weight:700}
+#bar button:hover{background:#1F6153}
+#bar .sp{flex:1}
+#count{font-family:'Noto Kufi Arabic',sans-serif;font-size:16px;min-width:76px;text-align:center}
+#prog{position:fixed;left:0;right:0;bottom:64px;height:5px;background:#D9CFB8}
+#prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+#picked{font-family:'Noto Kufi Arabic',sans-serif;font-size:16px;color:#F1E4C3;min-width:140px}
+/* teacher notes */
+#notes{position:fixed;top:12px;left:12px;width:430px;max-height:calc(100% - 100px);overflow:auto;background:#FFFDF8;border:2px solid var(--gold);border-radius:16px;padding:16px 18px;display:none;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+#notes.on{display:block}
+#notes h4{font-family:'Noto Kufi Arabic',sans-serif;font-size:17px;color:var(--em2);margin-bottom:6px}
+#notes p,#notes li{font-size:16px;line-height:1.7}
+#notes ul{padding-right:18px}
+#notes .ev{background:var(--em3);border-radius:10px;padding:8px 10px;margin-top:8px}
+#menu{position:fixed;bottom:76px;right:16px;width:420px;max-height:70vh;overflow:auto;background:#FFFDF8;border:2px solid var(--em);border-radius:14px;padding:10px;display:none;z-index:21}
+#menu.on{display:block}
+#menu button{display:block;width:100%;text-align:right;background:none;border:0;border-radius:8px;padding:8px 10px;font-size:16px;color:var(--ink)}
+#menu button:hover{background:var(--em3)}
+.cover-band{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.cover-band .chip{font-size:20px;padding:8px 18px}
+textarea,input[type=text]{font-family:inherit;font-size:21px;border:2px solid #E2D8C2;border-radius:12px;padding:10px 14px;width:100%;background:#fff;color:var(--ink);resize:none}
+.audio-box{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lnk{font-family:'Noto Kufi Arabic',sans-serif;font-size:19px;font-weight:700;background:var(--gold);color:#fff;text-decoration:none;border-radius:12px;padding:11px 22px;display:inline-block}
+.score{font-family:'Noto Kufi Arabic',sans-serif;font-size:26px;color:var(--em2)}
+.small{font-size:19px;color:var(--soft)}
+.qs .card{padding:16px 22px}.cmp .card{padding:16px 22px}.cmp .card p{font-size:21px;line-height:1.6}.cmp h2{margin-bottom:12px}.cmp .q{font-size:23px}.qs h2{margin-bottom:12px}
+.ex .card p{font-size:21px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 COVER -->
+<section class="slide dark" data-title="الغلاف" data-time="—" data-strategy="—" data-notes="رحّبي بالطالبات، وعرّفي بنفسكِ وبالمقرر. هذا الدرس هو الأول في المقرر، فيُستحسن كسر الجمود بسؤال قصير: ما أول آية تعلّمتِ معناها؟" data-ev="ف13 (دافعية): ترحيب وتهيئة جو آمن.">
+  <svg class="orn" style="left:-90px;top:-90px;opacity:.18" width="560" height="560" viewBox="0 0 200 200"><g fill="none" stroke="#E0BC63" stroke-width="2.4"><rect x="40" y="40" width="120" height="120"/><rect x="40" y="40" width="120" height="120" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="40"/><rect x="70" y="70" width="60" height="60" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="92"/></g></svg>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div class="col" style="gap:6px">
+      <p style="font-size:22px;color:#CFE0DA">المملكة العربية السعودية</p>
+      <p style="font-size:22px;color:#CFE0DA">ثانوية طيبة الأولى</p>
+    </div>
+    <div style="background:#FBF7EE;border-radius:16px;padding:12px 18px"><img src="img/moe-logo.png" alt="شعار وزارة التعليم" style="height:118px;width:auto;display:block"></div>
+  </div>
+  <div class="col" style="margin-top:46px;gap:10px;max-width:1150px">
+    <p class="chip" style="align-self:flex-start;background:#E0BC63;color:#0B3D33">الوحدة الأولى: مقدمة في التفسير · الدرس 1</p>
+    <h1 style="color:#fff">التعريف بعلم التفسير ونشأته</h1>
+    <p style="font-size:28px;color:#D7E6E1">مع الوقوف على قوله تعالى في سورة النحل، الآية (44)</p>
+  </div>
+  <div class="cover-band" style="margin-top:auto">
+    <span class="chip">المقرر: القرآن الكريم وتفسيره</span>
+    <span class="chip">الصف: الأول الثانوي · السنة الأولى المشتركة</span>
+    <span class="chip">المعلمة: منيرة المناع</span>
+    <span class="chip">زمن الحصة: 50 دقيقة</span>
+  </div>
+</section>
+
+<!-- 2 HOOK -->
+<section class="slide" data-title="التهيئة الحافزة" data-time="3 دقائق" data-strategy="العصف الذهني + الحوار والمناقشة" data-notes="اعرضي الصورة واقرئي الموقف، ثم امنحي الطالبات 30 ثانية للتفكير الفردي قبل استقبال الإجابات. استخدمي زر (اختيار طالبة عشوائيًا) في الشريط السفلي لتوزيع فرص المشاركة. لا تكشفي الإجابة قبل سماع 3 إجابات على الأقل." data-ev="ف1 (مصدر: صورة واقعية) · ف3 (فرص متكافئة بالاختيار العشوائي) · ف8 (موقف حياتي) · ف13 (إثارة التساؤل) · ف15 (تقويم تشخيصي للمعارف السابقة).">
+  <div class="eyebrow"><span class="chip">التهيئة الحافزة</span><span class="chip t">3 دقائق</span></div>
+  <div class="row grow">
+    <div class="col grow">
+      <h2>مخطوطٌ عمره أكثر من ألف عام!</h2>
+      <p>زارت سارة مكتبة قديمة، فوقفت أمام مخطوط لكتاب في تفسير القرآن الكريم، كُتب قبل أكثر من ألف عام. تأمّلت أوراقه وتساءلت:</p>
+      <div class="card gold"><p class="q" style="font-size:28px">كيف كان المسلمون الأوائل يفهمون معاني القرآن قبل أن تُؤلَّف كتب التفسير؟ ومن كان يشرح لهم ما أشكل عليهم؟</p></div>
+      <button class="reveal-btn" data-reveal="h1">إظهار الإجابة</button>
+      <div class="ans" id="h1"><b class="l">الإجابة</b><p>كانوا يتلقّون فهم القرآن مباشرة: من النبي ﷺ أولًا، فهو المبيِّن لما أُنزل، ثم من الصحابة رضي الله عنهم. بعد ذلك جاءت مرحلة الكتابة والتدوين، فحُفظ لنا هذا العلم في كتب، كالمخطوط الذي رأته سارة. هذه رحلتنا في درس اليوم.</p></div>
+    </div>
+    <div style="width:640px" class="col">
+      <div class="photo" style="height:430px"><img src="img/hook.jpg" alt="مخطوط قديم لكتاب تفسير مفتوح على حامل خشبي في مكتبة" onerror="this.parentNode.classList.add('missing')"><div class="ph">صورة: مخطوط تفسير قديم على حامل مصحف في مكتبة</div></div>
+      <p class="cap">الهدف من الصورة: إثارة السؤال عن تاريخ علم التفسير وطريقة وصوله إلينا.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 CHARTER IN-CLASS -->
+<section class="slide" data-title="ميثاقنا الصفي في التعلم الحضوري" data-time="1 دقيقة" data-strategy="التعاقد الصفي" data-notes="اقرئي البنود سريعًا، واطلبي من الطالبات الموافقة برفع اليد. يمكن تثبيت هذه الشريحة طوال الفصل الدراسي." data-ev="ف11 (احترام متبادل وتواصل فعّال) · ف2 (إدارة الوقت والانضباط).">
+  <div class="eyebrow"><span class="chip">الميثاق الصفي</span><span class="chip t">التعلم الحضوري</span></div>
+  <h2>ميثاقنا الصفي في التعلم الحضوري</h2>
+  <div class="g3 grow" style="align-content:start">
+    <div class="rule"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E5A4A" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h7"/></svg></div><div><b>أدب التعامل مع القرآن</b><p>أحمل المصحف بتوقير، وأستمع للتلاوة بخشوع وإنصات.</p></div></div>
+    <div class="rule"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E5A4A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>الإنصات</b><p>أنصت لمعلمتي وزميلاتي حتى تنتهي المتحدثة.</p></div></div>
+    <div class="rule"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E5A4A" stroke-width="2"><path d="M12 3v12M6 9l6-6 6 6"/><path d="M5 21h14"/></svg></div><div><b>آداب المشاركة</b><p>أرفع يدي وأنتظر الإذن، وأتكلم بصوت واضح هادئ.</p></div></div>
+    <div class="rule"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E5A4A" stroke-width="2"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/></svg></div><div><b>التعاون</b><p>أؤدي دوري في مجموعتي، وأساعد زميلتي دون أن أؤدي عملها عنها.</p></div></div>
+    <div class="rule"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E5A4A" stroke-width="2"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="9"/></svg></div><div><b>احترام الآراء</b><p>أقدّر الرأي المخالف، وأردّ بالدليل لا بالانفعال.</p></div></div>
+    <div class="rule"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E5A4A" stroke-width="2"><path d="M5 20c0-8 6-14 14-15-1 8-7 14-14 15z"/><path d="M5 20l7-7"/></svg></div><div><b>المحافظة على البيئة الصفية</b><p>أترك مكاني نظيفًا مرتبًا، وأحافظ على الأدوات.</p></div></div>
+  </div>
+</section>
+
+<!-- 4 CHARTER REMOTE -->
+<section class="slide" data-title="ميثاقنا في التعلم عن بُعد" data-time="1 دقيقة" data-strategy="التعاقد الصفي" data-notes="تُعرض هذه الشريحة في الحصص الافتراضية على منصة مدرستي، أو للتذكير بها في الحصة الحضورية الأولى." data-ev="ف7 (دمج التعلم الإلكتروني) · ف12 (الاستخدام الآمن للتقنية) · ف11.">
+  <div class="eyebrow"><span class="chip em">الميثاق الصفي</span><span class="chip t">التعلم عن بُعد</span></div>
+  <h2>ميثاقنا في التعلم عن بُعد</h2>
+  <div class="g3 grow" style="align-content:start">
+    <div class="rule"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E5A4A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>الدخول في الوقت</b><p>أدخل الحصة على منصة مدرستي قبل بدايتها بدقيقتين.</p></div></div>
+    <div class="rule"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E5A4A" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><div><b>آداب الميكروفون</b><p>أغلق الميكروفون، ولا أفتحه إلا بإذن المعلمة.</p></div></div>
+    <div class="rule"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E5A4A" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></div><div><b>آداب المحادثة</b><p>أكتب في المحادثة ما يخدم الدرس، بلغة مهذبة واضحة.</p></div></div>
+    <div class="rule"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E5A4A" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><b>احترام الخصوصية</b><p>لا أصوّر الشاشة ولا أنشر محتوى الحصة أو بيانات زميلاتي.</p></div></div>
+    <div class="rule"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E5A4A" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg></div><div><b>الانضباط الرقمي</b><p>أغلق التطبيقات الأخرى، وأتابع الحصة بتركيز.</p></div></div>
+    <div class="rule"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E5A4A" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg></div><div><b>المشاركة الفاعلة</b><p>أشارك في الأسئلة والاستطلاعات، وأسلّم مهامي في وقتها.</p></div></div>
+  </div>
+</section>
+
+<!-- 5 GOALS -->
+<section class="slide" data-title="رحلتنا في تدبر الآيات" data-time="2 دقيقة" data-strategy="التعلم القائم على الأهداف" data-notes="اقرئي الأهداف، واطلبي من كل طالبة اختيار الهدف الذي تراه أصعب عليها، لتعود إليه في بطاقة الخروج." data-ev="ف5 (اتساق الإستراتيجيات مع نواتج التعلم) · ف16 (تقويم ذاتي لاحق مرتبط بالأهداف).">
+  <div class="eyebrow"><span class="chip">الأهداف</span><span class="chip t">2 دقيقة</span></div>
+  <h2>رحلتنا في تدبر الآيات</h2>
+  <p class="small" style="margin-bottom:14px">في نهاية هذه الحصة، ستكونين قادرة على أن:</p>
+  <div class="g3" style="align-content:start">
+    <div class="card"><span class="n">1</span><h3>أتلو</h3><p>آية النحل (44) تلاوة صحيحة، وأستدل بها على مهمة النبي ﷺ في بيان القرآن.</p></div>
+    <div class="card"><span class="n">2</span><h3>أُعرّف</h3><p>التفسير لغةً واصطلاحًا، وأربط بين المعنيين.</p></div>
+    <div class="card"><span class="n">3</span><h3>أُقسّم</h3><p>نشأة التفسير إلى مرحلتيها وفتراتها، وأميّز سمات كل فترة.</p></div>
+    <div class="card"><span class="n">4</span><h3>أُقارن</h3><p>بين التفسير بالمأثور والتفسير بالرأي، وأمثّل لكتب كلٍّ منهما.</p></div>
+    <div class="card"><span class="n">5</span><h3>أنقد</h3><p>إجابة مولّدة بالذكاء الاصطناعي، وأصحّحها بالرجوع إلى المصدر الموثوق.</p></div>
+    <div class="card em"><span class="n" style="color:#E0BC63">6</span><h3>أطبّق</h3><p>أختار سلوكًا عمليًا في تعاملي مع معاني القرآن، أحرص عليه بعد الدرس.</p></div>
+  </div>
+</section>
+
+<!-- 6 LISTEN -->
+<section class="slide" data-title="أستمع وأُردّد" data-time="4 دقائق" data-strategy="التلقين والمحاكاة (العرض ثم الترديد)" data-notes="شغّلي التلاوة مرتين: الأولى للاستماع بإنصات، والثانية للترديد الجماعي آيةً بعد القارئ. ثم اختاري طالبتين عشوائيًا لتلاوة الآية فرديًا، وصحّحي الأداء مباشرة. إن لم يعمل الرابط فاستخدمي ملف التلاوة من جهازك عبر زر (تشغيل ملف تلاوة)." data-ev="ف1 (مصدر سمعي) · ف7 (موقع آيات - جامعة الملك سعود) · ف9 (مهارة القراءة) · ف17 (تغذية راجعة فورية على التلاوة).">
+  <div class="eyebrow"><span class="chip">الاستماع إلى التلاوة</span><span class="chip t">4 دقائق</span></div>
+  <h2>أستمع وأُردّد</h2>
+  <div class="ayah" style="padding:34px 40px"><img src="img/nahl44.png" alt="قوله تعالى: وأنزلنا إليك الذكر لتبين للناس ما نزل إليهم ولعلهم يتفكرون"><p class="ref">[سورة النحل: 44] — النص من كتاب الطالب، برسم مصحف المدينة النبوية</p></div>
+  <div class="row" style="margin-top:26px">
+    <div class="card grow col" style="gap:12px">
+      <h3>1. أستمع من موقع آيات (جامعة الملك سعود)</h3>
+      <div class="audio-box">
+        <a class="lnk" href="https://quran.ksu.edu.sa/index.php?l=ar#aya=16_44&m=hafs&qaree=husary&trans=ar_mu" target="_blank" rel="noopener">فتح الآية والاستماع في موقع آيات</a>
+        <label class="reveal-btn alt" style="display:inline-block">تشغيل ملف تلاوة من الجهاز<input type="file" accept="audio/*" id="afile" style="display:none"></label>
+        <button class="reveal-btn alt" id="areplay" style="display:none">إعادة الاستماع</button>
+      </div>
+      <audio id="aud" controls style="width:100%;display:none"></audio>
+      <p class="small">القارئ المقترح: الشيخ محمود خليل الحصري (مرتَّل). اختاري سورة النحل، الآية 44.</p>
+    </div>
+    <div class="card gold" style="width:520px">
+      <h3>2. أُردّد ثم أتلو</h3>
+      <ul style="padding-right:24px"><li>استماع بإنصات (مرة)</li><li>ترديد جماعي خلف القارئ</li><li>تلاوة فردية لطالبتين</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7 QURAN TEXT -->
+<section class="slide" data-title="النص القرآني" data-time="3 دقائق" data-strategy="القراءة الموجّهة" data-notes="هذه الآيات هي شواهد الدرس كما وردت في كتاب الطالب (ص 16). اطلبي من إحدى الطالبات قراءة آية الأنعام، ومن أخرى قراءة موضع لقمان، ثم اسألي: ما الكلمة التي أشكلت على الصحابة؟" data-ev="ف9 (قراءة النصوص وفهمها) · ف3 (فرص متكافئة).">
+  <div class="eyebrow"><span class="chip">النص القرآني</span><span class="chip t">من كتاب الطالب ص 16</span></div>
+  <h2>حين أشكل على الصحابة معنى كلمة</h2>
+  <div class="col" style="gap:16px">
+    <div class="ayah"><img src="img/anam82.png" alt="قوله تعالى: الذين آمنوا ولم يلبسوا إيمانهم بظلم أولئك لهم الأمن وهم مهتدون" style="max-height:92px"><p class="ref">[سورة الأنعام: 82]</p></div>
+    <div class="row">
+      <div class="card grow"><h3>سؤال الصحابة</h3><p>شقّ ذلك على المسلمين، فقالوا: يا رسول الله، أيُّنا لم يظلم نفسه؟</p></div>
+      <div class="card em grow"><h3>بيان النبي ﷺ</h3><p>«ليس ذلك، إنما هو الشرك، ألم تسمعوا ما قاله لقمان لابنه وهو يعظه:» رواه البخاري (3429)</p></div>
+    </div>
+    <div class="ayah"><img src="img/luqman13.png" alt="قوله تعالى: يا بني لا تشرك بالله إن الشرك لظلم عظيم" style="max-height:92px"><p class="ref">[سورة لقمان: 13]</p></div>
+  </div>
+</section>
+
+<!-- 8 VOCAB ORGANIZER -->
+<section class="slide" data-title="أفهم المفردات" data-time="2 دقيقة" data-strategy="المنظم البصري" data-notes="اقرئي كل بطاقة واطلبي من الطالبات مثالًا. البطاقتان الأوليان من آية النحل، والبقية مصطلحات الدرس." data-ev="ف9 (فهم المعاني) · ف1 (منظم بصري).">
+  <div class="eyebrow"><span class="chip">شرح المفردات</span><span class="chip t">في سياق الآيات والدرس</span></div>
+  <h2>أفهم المفردات</h2>
+  <div class="g3" style="align-content:start">
+    <div class="card gold"><h3>الذِّكْر</h3><p>القرآن الكريم، كما في آية النحل (44).</p></div>
+    <div class="card gold"><h3>لِتُبَيِّنَ</h3><p>لتوضّح وتشرح للناس ما أُنزل إليهم من معانيه وأحكامه.</p></div>
+    <div class="card"><h3>التفسير</h3><p>لغةً: الكشف والبيان والإظهار. اصطلاحًا: بيان معاني القرآن الكريم.</p></div>
+    <div class="card"><h3>التلقّي</h3><p>أخذ العلم وفهمه مشافهةً من المعلّم، كما تلقّى الصحابة من النبي ﷺ.</p></div>
+    <div class="card"><h3>التدوين</h3><p>كتابة العلم وجمعه في الكتب والمؤلفات.</p></div>
+    <div class="card em"><h3>المأثور</h3><p>المنقول المروي عن النبي ﷺ أو الصحابة أو التابعين.</p></div>
+  </div>
+  <p class="src" style="margin-top:14px">المصدر: كتاب الطالب ودليل المعلمة، الدرس الأول.</p>
+</section>
+
+<!-- 9 VOCAB MATCH -->
+<section class="slide" data-title="نشاط: أطابق المفردة بمعناها" data-time="2 دقيقة" data-strategy="التعلم باللعب (المطابقة)" data-notes="اختاري طالبة عشوائيًا لتأتي إلى السبورة الذكية: تنقر المفردة ثم معناها. الإجابة الخاطئة تهتز ولا تُحتسب. النشاط نفسه موجود في المحور الأول من ورقة العمل." data-ev="ف7 (نشاط إلكتروني داخل الصف) · ف14 (تفاعل واستمتاع) · ف17 (تغذية راجعة فورية).">
+  <div class="eyebrow"><span class="chip">سؤال تفاعلي: المفردات</span><span class="chip em">ورقة العمل: المحور الأول، س1</span></div>
+  <h2>أطابق المفردة بمعناها</h2>
+  <p class="small">انقري المفردة، ثم انقري معناها الصحيح.</p>
+  <div class="match" data-match="m1">
+    <button class="mi" data-k="a" data-side="t">الذِّكْر</button><button class="mi" data-k="c" data-side="d">كتابة العلم وجمعه في المؤلفات</button>
+    <button class="mi" data-k="b" data-side="t">التفسير اصطلاحًا</button><button class="mi" data-k="a" data-side="d">القرآن الكريم</button>
+    <button class="mi" data-k="c" data-side="t">التدوين</button><button class="mi" data-k="e" data-side="d">المروي عن النبي ﷺ أو الصحابة أو التابعين</button>
+    <button class="mi" data-k="d" data-side="t">التلقّي</button><button class="mi" data-k="b" data-side="d">بيان معاني القرآن الكريم</button>
+    <button class="mi" data-k="e" data-side="t">المأثور</button><button class="mi" data-k="d" data-side="d">أخذ العلم وفهمه مشافهةً من المعلّم</button>
+  </div>
+  <p class="fb" id="m1fb"></p>
+</section>
+
+<!-- 10 TAFSIR: NAHL 44 -->
+<section class="slide" data-title="التفسير: مهمة البيان" data-time="3 دقائق" data-strategy="الحوار والمناقشة + التعليم المباشر" data-notes="افصلي أمام الطالبات بين (المعنى المعتمد) و(الاستنباط): المعنى مما قرره المفسرون، والاستنباط فائدة تُستخرج منه ويجب أن تكون له صلة واضحة بالنص." data-ev="ف10 (تفكير ناقد: الاستنتاج) · ف5.">
+  <div class="eyebrow"><span class="chip">التفسير</span><span class="chip t">آية النحل (44)</span></div>
+  <h2>لماذا أُنزل القرآن على النبي ﷺ ليبيّنه؟</h2>
+  <div class="g2">
+    <div class="card"><span class="chip em" style="display:inline-block;margin-bottom:8px">المعنى الإجمالي كما قرره المفسرون</span><p>أنزل الله على نبيه ﷺ القرآن؛ ليوضّح للناس ما أُنزل إليهم من معانيه وأحكامه، ولعلهم يتفكرون فيه فيهتدوا به.</p><p class="src">ينظر: تفسير ابن كثير، وتيسير الكريم الرحمن للسعدي، عند الآية.</p></div>
+    <div class="card gold"><span class="chip" style="display:inline-block;margin-bottom:8px;background:#fff">استنباط وتأمل</span><p>1. السنة النبوية مبيِّنة للقرآن؛ فهي من أهم مصادر تفسيره.</p><p>2. الغاية من البيان: التفكّر ثم الاهتداء، لا مجرد المعرفة.</p></div>
+  </div>
+  <div class="card soft" style="margin-top:20px">
+    <p class="q">سؤال استدلال: استدلّي من الآية على أن النبي ﷺ أول مَن فسّر القرآن.</p>
+    <div class="row" style="gap:10px;margin-top:8px"><button class="reveal-btn alt" data-hint="hn1">تلميح</button><button class="reveal-btn" data-reveal="a10">إظهار الإجابة</button></div>
+    <div class="hint" id="hn1"><p>تأمّلي الكلمة التي تدل على مهمة النبي ﷺ: «لِتُبَيِّنَ».</p></div>
+    <div class="ans" id="a10"><b class="l">الإجابة ووجه الاستدلال</b><p>كلمة «لِتُبَيِّنَ» في الآية تدل على أن الله كلّف نبيه ﷺ ببيان القرآن، والبيان هو التفسير؛ فهو ﷺ أول المفسرين، وتبدأ به المرحلة الأولى من نشأة التفسير.</p></div>
+  </div>
+</section>
+
+<!-- 11 DEFINITION + MAP -->
+<section class="slide" data-title="التعريف وخريطة النشأة" data-time="3 دقائق" data-strategy="الخرائط المفاهيمية" data-notes="اربطي بين المعنى اللغوي (الكشف) والاصطلاحي (بيان المعاني)، ثم اعرضي الخريطة؛ ستبني عليها المجموعات في الورشة." data-ev="ف10 (تحليل) · ف9.">
+  <div class="eyebrow"><span class="chip">التفسير</span><span class="chip t">تعريف ونشأة</span></div>
+  <h2>التفسير: من الكشف إلى البيان</h2>
+  <div class="g2" style="margin-bottom:22px">
+    <div class="card gold"><h3>لغةً</h3><p>مصدر الفعل «فسّر»، وهي كلمة تدل على <b>الكشف والبيان والإظهار</b>.</p></div>
+    <div class="card em"><h3>اصطلاحًا</h3><p style="font-size:30px;font-weight:800;font-family:'Noto Kufi Arabic',sans-serif">بيان معاني القرآن الكريم</p></div>
+  </div>
+  <h3 style="margin-bottom:12px">مرّ علم التفسير بمرحلتين، في كلٍّ منهما فترتان:</h3>
+  <div class="g2">
+    <div class="col" style="gap:10px"><div class="card em" style="text-align:center;padding:14px"><h3 style="margin:0">المرحلة الأولى: الفهم والتلقّي</h3></div><div class="g2" style="gap:10px"><div class="card" style="padding:14px 18px"><span class="n">1</span><p>عهد النبي ﷺ</p></div><div class="card" style="padding:14px 18px"><span class="n">2</span><p>عهد الصحابة</p></div></div></div>
+    <div class="col" style="gap:10px"><div class="card gold" style="text-align:center;padding:14px"><h3 style="margin:0">المرحلة الثانية: الكتابة والتدوين</h3></div><div class="g2" style="gap:10px"><div class="card" style="padding:14px 18px"><span class="n">1</span><p>بداية الجمع والكتابة</p></div><div class="card" style="padding:14px 18px"><span class="n">2</span><p>الاستقلال علمًا قائمًا بذاته</p></div></div></div>
+  </div>
+</section>
+
+<!-- 12 STAGE 1 -->
+<section class="slide" data-title="المرحلة الأولى: الفهم والتلقي" data-time="3 دقائق" data-strategy="الحوار والمناقشة" data-notes="سؤال (أفكر) من كتاب الطالب ص 16. امنحي دقيقة تفكير، ثم استقبلي إجابتين قبل الكشف." data-ev="ف10 (التحليل والاستنتاج) · ف3.">
+  <div class="eyebrow"><span class="chip">التفسير</span><span class="chip t">المرحلة الأولى</span></div>
+  <h2>المرحلة الأولى: الفهم والتلقّي</h2>
+  <div class="g2">
+    <div class="card"><h3>الفترة الأولى: عهد النبي ﷺ</h3><p>كان النبي ﷺ يبيّن للصحابة ما يُشكل عليهم من معاني القرآن، كما بيّن لهم أن الظلم في آية الأنعام هو الشرك.</p></div>
+    <div class="card"><h3>الفترة الثانية: عهد الصحابة</h3><p>كان منهجهم ألّا يتجاوزوا عشر آيات حتى يتعلموا ما فيهن من العلم والعمل. ومن أشهرهم: الخلفاء الأربعة، وابن عباس، وابن مسعود، وأُبيّ بن كعب رضي الله عنهم.</p></div>
+  </div>
+  <div class="g4" style="margin-top:18px">
+    <div class="card gold" style="padding:14px 16px"><p>عدالتهم وسلامة مقصدهم</p></div><div class="card gold" style="padding:14px 16px"><p>شهدوا نزول القرآن</p></div><div class="card gold" style="padding:14px 16px"><p>أهل اللسان العربي</p></div><div class="card gold" style="padding:14px 16px"><p>حسن فهمهم للنصوص</p></div>
+  </div>
+  <p class="src" style="margin-top:4px">أسباب تميّز تفسير الصحابة رضي الله عنهم</p>
+  <div class="card soft" style="margin-top:12px">
+    <p class="q">أفكّر: لم يكن الصحابة يستشكلون معاني كلمات القرآن، أو يكثرون السؤال عنها. لماذا؟</p>
+    <button class="reveal-btn" data-reveal="a12" style="margin-top:8px">إظهار الإجابة</button>
+    <div class="ans" id="a12"><p>لأن القرآن نزل بلغتهم، وعلى أساليب العرب وفصيح كلامهم، فكان معناه بيّنًا لهم في العموم. وإذا التبس عليهم فهم آية سألوا النبي ﷺ فبيّنها لهم.</p></div>
+  </div>
+</section>
+
+<!-- 13 STAGE 2 -->
+<section class="slide cmp" data-title="المرحلة الثانية: الكتابة والتدوين" data-time="3 دقائق" data-strategy="التدريس الاستقرائي" data-notes="سؤال (أفكر) من كتاب الطالب: وجّهي الطالبات بسؤالين مساعدين: مَن دخل الإسلام بعد الفتوحات؟ وماذا يحتاج مَن لا يتقن العربية لفهم القرآن؟" data-ev="ف10 (الاستنتاج) · ف1 (صورة واقعية) · ف6 (أسئلة مساعدة متدرجة).">
+  <div class="eyebrow"><span class="chip">التفسير</span><span class="chip t">المرحلة الثانية</span></div>
+  <h2>المرحلة الثانية: الكتابة والتدوين</h2>
+  <div class="row">
+    <div class="col grow" style="gap:14px">
+      <div class="card"><h3>الفترة الأولى: بداية الجمع والكتابة</h3><p><b>1.</b> مع الحديث: جمع علماء الحديث ما رُوي من التفسير، كشعبة بن الحجاج، ووكيع بن الجراح، وسفيان بن عيينة.</p><p><b>2.</b> في مؤلفات مستقلة بترتيب المصحف، كتفسير مجاهد.</p></div>
+      <div class="card em"><h3>الفترة الثانية: الاستقلال علمًا قائمًا بذاته</h3><p>فُسّرت كل آية من القرآن ورُتّب التفسير حسب المصحف، على أيدي علماء منهم: ابن جرير الطبري، وابن أبي حاتم.</p></div>
+    </div>
+    <div style="width:440px" class="col"><div class="photo" style="height:250px"><img src="img/writing.jpg" alt="قلم قصب ومحبرة وأوراق مخطوطة على مكتب خشبي" onerror="this.parentNode.classList.add('missing')"><div class="ph">صورة: قلم قصب ومحبرة ومخطوطات</div></div></div>
+  </div>
+  <div class="card soft" style="margin-top:14px">
+    <p class="q">أفكّر: اتّسعت حركة التأليف في التفسير مع اتساع رقعة العالم الإسلامي. استنتجي العلاقة بينهما.</p>
+    <div class="row" style="gap:10px;margin-top:8px"><button class="reveal-btn alt" data-hint="hn13">تلميح</button><button class="reveal-btn" data-reveal="a13">إظهار الإجابة</button></div>
+    <div class="hint" id="hn13"><p>فكّري: هل كل من دخل الإسلام بعد الفتوحات كان يتقن العربية ويعرف ظروف نزول القرآن؟</p></div>
+    <div class="ans" id="a13"><p>دخل في الإسلام كثيرون لا يُحيطون باللغة وظروف التنزيل، فاحتاجوا إلى بيان معاني القرآن؛ فنشأت حركة علمية مهّدت للمؤلفات المستقلة، حتى صار التفسير علمًا قائمًا بذاته أواخر القرن الثالث الهجري.</p></div>
+  </div>
+</section>
+
+<!-- 14 SCHOOLS -->
+<section class="slide" data-title="مدرستا التفسير" data-time="3 دقائق" data-strategy="المقارنة بالمنظم الجدولي" data-notes="اعرضي الجدول، ثم نفّذي نشاط التصنيف السريع أسفله بالاختيار العشوائي للطالبات." data-ev="ف10 (التحليل والمقارنة) · ف9 (التعامل مع الجداول) · ف14.">
+  <div class="eyebrow"><span class="chip">التفسير</span><span class="chip t">المأثور والرأي</span></div>
+  <h2>مدرستا التأليف في التفسير</h2>
+  <table>
+    <tr><th style="width:18%">وجه المقارنة</th><th style="width:41%">التفسير بالمأثور</th><th style="width:41%">التفسير بالرأي</th></tr>
+    <tr><td><b>وسيلته</b></td><td>الأثر المروي عن النبي ﷺ أو الصحابة أو التابعين</td><td>الاجتهاد والاستنباط العقلي</td></tr>
+    <tr><td><b>منزلته</b></td><td>أعلى طرق التفسير منزلة</td><td>في المرتبة الثانية بعد المأثور</td></tr>
+    <tr><td><b>مصادره وأقسامه</b></td><td>القرآن، والسنة، وأقوال الصحابة، وأقوال التابعين</td><td>محمود جائز: مبني على علم وضوابط · مذموم: صادر عن جهل أو هوى</td></tr>
+  </table>
+  <div class="card soft" style="margin-top:16px">
+    <p class="q" style="font-size:24px">صنّفي سريعًا: إلى أيّ مدرسة ينتمي كل كتاب؟</p>
+    <div class="col" style="gap:8px;margin-top:8px" data-sort="s14">
+      <div class="stmt" data-a="m"><p>جامع البيان في تأويل آي القرآن، لابن جرير الطبري</p><div class="bt"><button data-v="m">المأثور</button><button data-v="r">الرأي المحمود</button></div></div>
+      <div class="stmt" data-a="r"><p>محاسن التأويل، لمحمد جمال الدين القاسمي</p><div class="bt"><button data-v="m">المأثور</button><button data-v="r">الرأي المحمود</button></div></div>
+      <div class="stmt" data-a="m"><p>أضواء البيان في إيضاح القرآن بالقرآن، للشنقيطي</p><div class="bt"><button data-v="m">المأثور</button><button data-v="r">الرأي المحمود</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 CONDITIONS + Q -->
+<section class="slide qs" data-title="أسئلة التحليل والتفكير الناقد" data-time="3 دقائق" data-strategy="التفكير الناقد + فكّري-زاوجي-شاركي" data-notes="السؤال الأول للفهم الأساسي، والثاني تحليلي، والثالث تفكير ناقد، والرابع إثرائي للمتفوقات. وزّعي الأسئلة على المستويات، واستخدمي (فكّري-زاوجي-شاركي): دقيقة فردية، ثم نقاش ثنائي، ثم مشاركة." data-ev="ف6 (تمايز في المستويات) · ف10 (تفكير ناقد) · ف16 (تقويم يراعي الفروق) · ف11.">
+  <div class="eyebrow"><span class="chip">أسئلة تفاعلية</span><span class="chip em">ورقة العمل: المحور الثاني</span></div>
+  <h2>أتأمّل وأحلّل</h2>
+  <div class="g2" style="gap:16px">
+    <div class="card"><span class="chip em" style="display:inline-block">فهم</span><p class="q" style="font-size:23px;margin-top:6px">ما شروط الاحتجاج بالتفسير بالمأثور؟</p><button class="reveal-btn" data-reveal="q1" style="margin-top:6px">إظهار الإجابة</button><div class="ans" id="q1"><p>الدقة في الاستنباط عند تفسير القرآن بالقرآن، وصحة الإسناد في السنة، وعدم وجود مخالف من الصحابة، وإجماع التابعين.</p></div></div>
+    <div class="card"><span class="chip em" style="display:inline-block">تحليل</span><p class="q" style="font-size:23px;margin-top:6px">لماذا شقّ على الصحابة معنى «الظلم» في آية الأنعام (82)؟</p><button class="reveal-btn" data-reveal="q2" style="margin-top:6px">إظهار الإجابة</button><div class="ans" id="q2"><p>فهموا الظلم بمعناه العام الذي يشمل كل معصية، فبيّن لهم النبي ﷺ أن المراد الشرك، مستدلًا بآية لقمان. هذا تفسير للقرآن بالقرآن وبالسنة معًا.</p></div></div>
+    <div class="card"><span class="chip" style="display:inline-block">تفكير ناقد</span><p class="q" style="font-size:23px;margin-top:6px">قالت زميلة: «ما دام القرآن عربيًا، فكل من يتقن العربية يستطيع تفسيره برأيه». ما رأيكِ؟</p><button class="reveal-btn" data-reveal="q3" style="margin-top:6px">إظهار الإجابة</button><div class="ans" id="q3"><p>العربية شرط لكنها لا تكفي. لا بد من العلم بالمأثور وبالسنة، وسلامة المعتقد، ومراعاة الضوابط؛ وإلا صار تفسيرًا بالرأي المذموم الصادر عن جهل.</p></div></div>
+    <div class="card gold"><span class="chip" style="display:inline-block;background:#fff">إثرائي</span><p class="q" style="font-size:23px;margin-top:6px">علامَ يدل منهج الصحابة في ألّا يتجاوزوا عشر آيات حتى يتعلموا ما فيها من العلم والعمل؟</p><button class="reveal-btn" data-reveal="q4" style="margin-top:6px">إظهار الإجابة</button><div class="ans" id="q4"><p>على أن الغاية من القرآن ليست إقامة ألفاظه فقط، بل فهمه وتدبره والعمل به. ويدل أيضًا على حرص الصحابة على الفهم، وحرص النبي ﷺ على تعليمهم.</p></div></div>
+  </div>
+</section>
+
+<!-- 16 AI -->
+<section class="slide" data-title="هل توافقين الذكاء الاصطناعي؟" data-time="4 دقائق" data-strategy="التقويم الناقد + التعلم الثنائي" data-notes="الإجابة التالية افتراضية، صيغت عمدًا على طريقة إجابات الذكاء الاصطناعي، وفيها أخطاء علمية. الهدف ليس تفسير القرآن بالذكاء الاصطناعي، بل تدريب الطالبات على التحقق ونقد المعلومة بالرجوع إلى المصدر الموثوق (كتاب الطالب). اطلبي من كل ثنائي الحكم على العبارات، ثم انقري زر الحكم لعرض التصحيح." data-ev="ف10 (تفكير ناقد: تحليل وتقويم) · ف12 (مهارات رقمية: التحقق من المصادر) · ف7 · ف17.">
+  <div class="eyebrow"><span class="chip">توظيف الذكاء الاصطناعي</span><span class="chip em">ورقة العمل: المحور الخامس</span></div>
+  <h2>هل توافقين الذكاء الاصطناعي؟</h2>
+  <div class="card soft" style="margin-bottom:14px"><p style="font-size:22px"><b>سؤال طُرح على أحد برامج الذكاء الاصطناعي:</b> «ما الفرق بين التفسير بالمأثور والتفسير بالرأي؟ ومتى استقل التفسير علمًا؟». هذه إجابة افتراضية. احكمي على كل عبارة فيها:</p></div>
+  <div class="col" style="gap:10px" data-sort="s16">
+    <div class="stmt" data-a="n"><div style="flex:1"><p>«التفسير بالمأثور هو ما رُوي عن النبي ﷺ فقط.»</p><p class="why">خطأ: المأثور يشمل أربعة مصادر: القرآن، والسنة، وأقوال الصحابة، وأقوال التابعين.</p></div><div class="bt"><button data-v="y">أوافق</button><button data-v="n">لا أوافق</button></div></div>
+    <div class="stmt" data-a="n"><div style="flex:1"><p>«التفسير بالرأي كله مذموم ولا يجوز الأخذ به.»</p><p class="why">خطأ: منه رأي محمود جائز، وهو المبني على علم وضوابط، كمحاسن التأويل للقاسمي. والمذموم ما صدر عن جهل أو هوى.</p></div><div class="bt"><button data-v="y">أوافق</button><button data-v="n">لا أوافق</button></div></div>
+    <div class="stmt" data-a="y"><div style="flex:1"><p>«من أشهر كتب التفسير بالمأثور: جامع البيان لابن جرير الطبري.»</p><p class="why">صحيح، وهو من أهم كتب التفسير وأصحها.</p></div><div class="bt"><button data-v="y">أوافق</button><button data-v="n">لا أوافق</button></div></div>
+    <div class="stmt" data-a="n"><div style="flex:1"><p>«استقل التفسير علمًا قائمًا بذاته في عهد الصحابة رضي الله عنهم.»</p><p class="why">خطأ: عهد الصحابة من مرحلة الفهم والتلقي. أما الاستقلال فكان في الفترة الثانية من مرحلة التدوين، على أيدي علماء كالطبري وابن أبي حاتم.</p></div><div class="bt"><button data-v="y">أوافق</button><button data-v="n">لا أوافق</button></div></div>
+  </div>
+  <p class="src" style="margin-top:10px">قاعدة: الذكاء الاصطناعي ليس مصدرًا لتفسير القرآن؛ نتحقق دائمًا من كتب التفسير الموثوقة.</p>
+</section>
+
+<!-- 17 WORKSHOP -->
+<section class="slide" data-title="الورشة التدبرية" data-time="7 دقائق" data-strategy="التعلم التعاوني + الخرائط المفاهيمية" data-notes="وزّعي الطالبات في مجموعات من 5، ووزّعي الأدوار. شغّلي المؤقت (7 دقائق). تتجولين بين المجموعات وتقدّمين التغذية الراجعة. في الختام تعرض المتحدثة من مجموعتين يُختاران عشوائيًا (زر اختيار مجموعة)، وتقيّم المجموعات الأخرى بمعايير النجاح." data-ev="ف11 (العمل التعاوني والأدوار) · ف3 (فرص متكافئة) · ف2 (إدارة الوقت بالمؤقت) · ف16 (تقويم الأقران) · ف10 (تفكير إبداعي في التصميم).">
+  <div class="eyebrow"><span class="chip">التعلم التعاوني</span><span class="chip em">ورقة العمل: نشاط المجموعة</span></div>
+  <h2>ورشة: «خريطة رحلة التفسير»</h2>
+  <div class="row grow">
+    <div class="col grow" style="gap:14px">
+      <div class="card em"><h3>المهمة</h3><p>صمّمن خريطة مفاهيم لمراحل نشأة علم التفسير وفتراتها الأربع. اكتبن لكل فترة: سمةً واحدة، وعَلَمًا أو كتابًا واحدًا منها.</p></div>
+      <div class="g3" style="gap:10px">
+        <div class="card" style="padding:12px 14px"><h3 style="font-size:21px">القائدة</h3><p style="font-size:19px">تنظّم الوقت والمشاركة</p></div>
+        <div class="card" style="padding:12px 14px"><h3 style="font-size:21px">الباحثة</h3><p style="font-size:19px">تستخرج المعلومات من الكتاب ص 16–18</p></div>
+        <div class="card" style="padding:12px 14px"><h3 style="font-size:21px">المصمّمة</h3><p style="font-size:19px">ترسم الخريطة في ورقة A3</p></div>
+        <div class="card" style="padding:12px 14px"><h3 style="font-size:21px">المدقّقة</h3><p style="font-size:19px">تراجع دقة المعلومات</p></div>
+        <div class="card" style="padding:12px 14px"><h3 style="font-size:21px">المتحدّثة</h3><p style="font-size:19px">تعرض العمل في دقيقة</p></div>
+      </div>
+    </div>
+    <div class="col" style="width:470px;gap:14px">
+      <div class="card" style="text-align:center"><p class="small">المؤقت</p><div class="timer" id="tmr">07:00</div><div class="row" style="gap:8px;justify-content:center;margin-top:8px"><button class="reveal-btn" id="tstart">ابدئي</button><button class="reveal-btn alt" id="treset">إعادة</button></div></div>
+      <div class="card gold"><h3>معايير النجاح</h3><ul style="padding-right:22px"><li style="font-size:20px">الفترات الأربع صحيحة ومرتبة</li><li style="font-size:20px">سمة صحيحة لكل فترة</li><li style="font-size:20px">عَلَم أو كتاب لكل فترة</li><li style="font-size:20px">عرض واضح خلال دقيقة</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 LIFE & IDENTITY -->
+<section class="slide" data-title="الربط بالحياة والهوية الوطنية" data-time="3 دقائق" data-strategy="حل المشكلات (دراسة موقف)" data-notes="اربطي الموقف بالدرس الرابع من الوحدة (التقنية في خدمة القرآن)، واذكري جهود المملكة العربية السعودية في خدمة القرآن الكريم وتفسيره. إحالة إلكترونية: تثبيت تطبيق مصحف مدرستي." data-ev="ف8 (تطبيق في الحياة اليومية) · ف12 (مصادر رقمية موثوقة) · ف7 (إحالة إلى منصة مدرستي وتطبيقاتها) · ف10 (حل المشكلات).">
+  <div class="eyebrow"><span class="chip">الربط بالحياة</span><span class="chip em">ورقة العمل: المحور الرابع</span></div>
+  <h2>ريم والمعنى المجهول</h2>
+  <div class="row grow">
+    <div class="col grow" style="gap:14px">
+      <div class="card"><p>كانت ريم تتلو وردها، فاستوقفها معنى آية. بحثت في الإنترنت، فظهر لها حساب مجهول يفسّر الآيات بآرائه الشخصية دون ذكر أي مصدر.</p></div>
+      <p class="q">ماذا تنصحين ريم؟ وما المصادر الموثوقة التي توفرها بلادنا لخدمة القرآن وتفسيره؟</p>
+      <button class="reveal-btn" data-reveal="a18">إظهار الإجابة</button>
+      <div class="ans" id="a18"><p>أنصحها بألّا تأخذ التفسير من مصدر مجهول، فقد يكون رأيًا مذمومًا. ترجع إلى كتب التفسير الموثوقة عبر مصادر رقمية معتمدة، ومن جهود المملكة العربية السعودية في ذلك:</p><ul style="padding-right:24px"><li>إصدارات مجمع الملك فهد لطباعة المصحف الشريف ومواقعه.</li><li>تطبيق مصحف «آيات» من جامعة الملك سعود.</li><li>تطبيق «مصحف مدرستي» من وزارة التعليم.</li></ul></div>
+    </div>
+    <div style="width:520px" class="col"><div class="photo" style="height:330px"><img src="img/print.jpg" alt="مصاحف مطبوعة حديثًا مصفوفة على رفوف" onerror="this.parentNode.classList.add('missing')"><div class="ph">صورة: مصاحف مطبوعة مصفوفة على الرفوف</div></div><p class="cap">خدمة كتاب الله: من الطباعة إلى المصادر الرقمية الموثوقة.</p></div>
+  </div>
+</section>
+
+<!-- 19 FINAL QUIZ -->
+<section class="slide" data-title="التقويم الختامي" data-time="4 دقائق" data-strategy="التقويم الختامي الإلكتروني" data-notes="نفّذي الأسئلة جماعيًا: تصوّت الطالبات برفع البطاقات (أ/ب/ج/د)، ثم تنقرين الإجابة الأكثر اختيارًا. الدرجة تظهر أسفل الشريحة. الأسئلة مرتبطة بالأهداف 2–4." data-ev="ف15 (تقويم ختامي) · ف17 (تغذية راجعة فورية) · ف9 (مهارة عددية: حساب النتيجة والنسبة).">
+  <div class="eyebrow"><span class="chip">التقويم الختامي</span><span class="chip t">مرتبط بالأهداف</span></div>
+  <h2>أختبر فهمي</h2>
+  <div class="g2" style="gap:16px" id="quiz">
+    <div class="card" data-q="b"><p class="q" style="font-size:22px">1. التفسير اصطلاحًا:</p><div class="opts"><button class="opt" data-o="a">حفظ ألفاظ القرآن</button><button class="opt" data-o="b">بيان معاني القرآن الكريم</button><button class="opt" data-o="c">تحسين التلاوة</button><button class="opt" data-o="d">ترجمة القرآن</button></div><p class="fb"></p></div>
+    <div class="card" data-q="c"><p class="q" style="font-size:22px">2. بيّن النبي ﷺ أن الظلم في آية الأنعام هو:</p><div class="opts"><button class="opt" data-o="a">ظلم النفس بالمعصية</button><button class="opt" data-o="b">ظلم الناس</button><button class="opt" data-o="c">الشرك</button><button class="opt" data-o="d">ترك الصلاة</button></div><p class="fb"></p></div>
+    <div class="card" data-q="a"><p class="q" style="font-size:22px">3. تفسير مجاهد من مؤلفات:</p><div class="opts"><button class="opt" data-o="a">بداية الجمع والكتابة</button><button class="opt" data-o="b">عهد النبي ﷺ</button><button class="opt" data-o="c">عهد الصحابة</button><button class="opt" data-o="d">التفسير بالرأي المذموم</button></div><p class="fb"></p></div>
+    <div class="card" data-q="d"><p class="q" style="font-size:22px">4. ليس من مصادر التفسير بالمأثور:</p><div class="opts"><button class="opt" data-o="a">القرآن الكريم</button><button class="opt" data-o="b">السنة النبوية</button><button class="opt" data-o="c">أقوال الصحابة</button><button class="opt" data-o="d">الاجتهاد العقلي المجرد</button></div><p class="fb"></p></div>
+  </div>
+  <p class="score" id="qscore" style="margin-top:12px">النتيجة: 0 من 4</p>
+</section>
+
+<!-- 20 EXIT -->
+<section class="slide dark ex" data-title="بصمة آية وبطاقة الخروج" data-time="2 دقيقة" data-strategy="التأمل الذاتي" data-notes="تكتب كل طالبة بصمتها في ورقة العمل (المحور السادس). اختاري طالبتين لقراءة ما كتبتاه. ثم ذكّري بالواجب." data-ev="ف16 (تقويم ذاتي) · ف8 (سلوك عملي) · ف9 (الكتابة) · ف13.">
+  <svg class="orn" style="left:-60px;top:420px;opacity:.16" width="420" height="420" viewBox="0 0 200 200"><g fill="none" stroke="#E0BC63" stroke-width="2.4"><rect x="40" y="40" width="120" height="120"/><rect x="40" y="40" width="120" height="120" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="92"/></g></svg>
+  <div class="eyebrow"><span class="chip">ختام الدرس</span><span class="chip em">ورقة العمل: المحور السادس</span></div>
+  <h2>بصمة آية</h2>
+  <div class="row grow">
+    <div class="col grow" style="gap:14px">
+      <div class="card" style="background:#164A48;border-color:#2D6A66"><div style="background:#FBF7EE;border-radius:12px;padding:10px"><img src="img/nahl44.png" alt="آية النحل 44" style="max-width:100%;height:auto;display:block"></div><p style="color:#E0BC63;font-size:25px;font-weight:700">الهداية التي تأثّرتُ بها… والسلوك الذي ألتزم به هذا الأسبوع…</p></div>
+      <p style="color:#D7E6E1;font-size:21px">أمثلة على السلوك: أرجع إلى تفسير موثوق قبل أن أنشر معنى آية · أتدبّر آية واحدة يوميًا · أسأل معلمتي عمّا يُشكل عليّ.</p>
+      <textarea rows="2" placeholder="اكتبي بصمتكِ هنا (تظهر على هذا الجهاز فقط)"></textarea>
+    </div>
+    <div class="card" style="width:500px;background:#FBF7EE;color:#1F2B28">
+      <h3>تقويمي الذاتي</h3>
+      <p style="font-size:21px">عودي إلى الهدف الذي اخترتِه في بداية الحصة: هل تحقق؟</p>
+      <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="reveal-btn" data-self="تحقق تمامًا">تحقق تمامًا</button><button class="reveal-btn g" data-self="تحقق جزئيًا">تحقق جزئيًا</button><button class="reveal-btn alt" data-self="أحتاج مراجعة">أحتاج مراجعة</button></div>
+      <p class="fb ok" id="selffb"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 21 HOMEWORK -->
+<section class="slide" data-title="الواجب والإثراء" data-time="1 دقيقة" data-strategy="التعلم الذاتي" data-notes="الواجب: إكمال ورقة العمل التفاعلية. الإثراء للمتفوقات: مشروع الوحدة (مقال عن إحدى مسابقات القرآن الكريم في المملكة). الإحالة الإلكترونية عبر منصة مدرستي." data-ev="ف7 (التعلم الإلكتروني خارج الصف) · ف6 (أنشطة إثرائية للمتفوقات) · ف12 (البحث).">
+  <div class="eyebrow"><span class="chip">الواجب</span><span class="chip t">منصة مدرستي</span></div>
+  <h2>بعد الحصة</h2>
+  <div class="g3">
+    <div class="card em"><span class="n" style="color:#E0BC63">1</span><h3>الواجب</h3><p>أكملي ورقة العمل التفاعلية للدرس، وسلّميها عبر منصة مدرستي.</p><a class="lnk" style="margin-top:8px;align-self:flex-start" href="https://ebdaa-tadress.com/l1ws/" target="_blank" rel="noopener">فتح ورقة العمل</a></div>
+    <div class="card"><span class="n">2</span><h3>تلاوة</h3><p>سجّلي تلاوتكِ لآية النحل (44) في تطبيق «مصحف مدرستي»، وأرسليها للمعلمة.</p></div>
+    <div class="card gold"><span class="n">3</span><h3>إثراء ومشروع</h3><p>اكتبي مقالًا مختصرًا عن إحدى مسابقات القرآن الكريم في المملكة: مكانها، وفروعها، وشروطها، وجوائزها.</p></div>
+  </div>
+  <div class="card soft" style="margin-top:22px"><p style="font-size:23px">«خيركم مَن تعلّم القرآن وعلّمه» رواه البخاري (5027). جزاكنّ الله خيرًا.</p></div>
+</section>
+
+</div></div>
+
+<div id="prog"><i></i></div>
+<div id="bar">
+  <button id="prev">السابق</button>
+  <span id="count">1 / 21</span>
+  <button id="next">التالي</button>
+  <button id="menuBtn">الشرائح</button>
+  <span class="sp"></span>
+  <span id="picked"></span>
+  <button id="pickS">اختيار طالبة عشوائيًا</button>
+  <button id="pickG">اختيار مجموعة</button>
+  <button id="notesBtn">ملاحظات المعلمة</button>
+  <button id="fs">ملء الشاشة</button>
+</div>
+<div id="notes"></div>
+<div id="menu"></div>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  let i=0;
+  const stage=document.getElementById('stage'), vp=document.getElementById('viewport');
+  function fit(){const s=Math.min(vp.clientWidth/1600, vp.clientHeight/900)*0.97; stage.style.transform='scale('+s+')';}
+  window.addEventListener('resize',fit); fit();
+  const notes=document.getElementById('notes'), menu=document.getElementById('menu');
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    document.getElementById('count').textContent=(i+1)+' / '+slides.length;
+    document.querySelector('#prog i').style.width=((i+1)/slides.length*100)+'%';
+    const s=slides[i];
+    notes.innerHTML='<h4>الشريحة '+(i+1)+': '+s.dataset.title+'</h4><p><b>الزمن:</b> '+s.dataset.time+' · <b>الإستراتيجية:</b> '+s.dataset.strategy+'</p><p style="margin-top:6px">'+s.dataset.notes+'</p><div class="ev"><b>شواهد بطاقة الملاحظة:</b> '+s.dataset.ev+'</div>';
+    try{ if(location.hash!=='#s'+(i+1)) history.replaceState(null,'','#s'+(i+1)); }catch(e){}
+  }
+  menu.innerHTML=slides.map((s,k)=>'<button data-go="'+k+'">'+(k+1)+'. '+s.dataset.title+' <span style="color:#888">('+s.dataset.time+')</span></button>').join('');
+  menu.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b){show(+b.dataset.go); menu.classList.remove('on');}});
+  document.getElementById('menuBtn').onclick=()=>menu.classList.toggle('on');
+  document.getElementById('prev').onclick=()=>show(i-1);
+  document.getElementById('next').onclick=()=>show(i+1);
+  document.getElementById('notesBtn').onclick=()=>notes.classList.toggle('on');
+  document.getElementById('fs').onclick=()=>{try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen(); }catch(e){}};
+  document.addEventListener('keydown',e=>{
+    if(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT') return;
+    if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1);}
+    if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();show(i-1);}
+    if(e.key==='n'||e.key==='N') notes.classList.toggle('on');
+  });
+  // pickers
+  const picked=document.getElementById('picked');
+  let N=30, G=6;
+  document.getElementById('pickS').onclick=()=>{picked.textContent='الطالبة رقم: '+(1+Math.floor(Math.random()*N));};
+  document.getElementById('pickG').onclick=()=>{picked.textContent='المجموعة رقم: '+(1+Math.floor(Math.random()*G));};
+  // reveal + hint
+  document.addEventListener('click',e=>{
+    const r=e.target.closest('[data-reveal]'); if(r){const a=document.getElementById(r.dataset.reveal); const on=a.classList.toggle('show'); r.textContent=on?'إخفاء الإجابة':'إظهار الإجابة';}
+    const h=e.target.closest('[data-hint]'); if(h){document.getElementById(h.dataset.hint).classList.toggle('show');}
+    const sf=e.target.closest('[data-self]'); if(sf){document.getElementById('selffb').textContent='اخترتِ: '+sf.dataset.self+'. '+(sf.dataset.self==='أحتاج مراجعة'?'راجعي الشرائح 11–14 وورقة العمل، واسألي معلمتكِ.':'أحسنتِ، واصلي.');}
+  });
+  // statements (agree / sort)
+  document.querySelectorAll('.stmt').forEach(st=>{
+    st.querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>{
+      st.classList.remove('ok','no'); st.classList.add(b.dataset.v===st.dataset.a?'ok':'no');
+    });
+  });
+  // matching
+  document.querySelectorAll('[data-match]').forEach(m=>{
+    let sel=null, done=0; const fb=document.getElementById(m.dataset.match+'fb'); const total=m.querySelectorAll('[data-side=t]').length;
+    m.addEventListener('click',e=>{
+      const b=e.target.closest('.mi'); if(!b||b.classList.contains('done')) return;
+      if(!sel||sel.dataset.side===b.dataset.side){ if(sel) sel.classList.remove('sel'); sel=b; b.classList.add('sel'); return; }
+      if(sel.dataset.k===b.dataset.k){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); done++; fb.className='fb ok'; fb.textContent=done===total?'أحسنتِ! أكملتِ المطابقة كلها.':'مطابقة صحيحة ('+done+' من '+total+')'; }
+      else { b.classList.add('err'); sel.classList.add('err'); fb.className='fb no'; fb.textContent='حاولي مرة أخرى.'; const a=sel; setTimeout(()=>{a.classList.remove('err','sel');b.classList.remove('err');},400); }
+      sel=null;
+    });
+  });
+  // quiz
+  let score=0; const qs=document.getElementById('qscore');
+  document.querySelectorAll('#quiz [data-q]').forEach(c=>{
+    let answered=false; const fb=c.querySelector('.fb');
+    c.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+      if(answered) return;
+      if(o.dataset.o===c.dataset.q){ o.classList.add('right'); fb.className='fb ok'; fb.textContent='إجابة صحيحة.'; answered=true; score++; }
+      else { o.classList.add('wrong'); fb.className='fb no'; fb.textContent='ليست الإجابة الصحيحة، حاولي مرة أخرى.'; }
+      qs.textContent='النتيجة: '+score+' من 4'+(score?' ('+Math.round(score/4*100)+'%)':'');
+    });
+  });
+  // timer (silent: no sound)
+  let t=420, iv=null; const tm=document.getElementById('tmr');
+  function draw(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'); tm.classList.toggle('end',t===0);}
+  document.getElementById('tstart').onclick=function(){ if(iv){clearInterval(iv);iv=null;this.textContent='استئناف';return;} this.textContent='إيقاف'; iv=setInterval(()=>{ if(t>0){t--;draw();} else {clearInterval(iv);iv=null;} },1000); };
+  document.getElementById('treset').onclick=()=>{clearInterval(iv);iv=null;t=420;draw();document.getElementById('tstart').textContent='ابدئي';};
+  // audio from local file
+  const af=document.getElementById('afile'), aud=document.getElementById('aud'), ar=document.getElementById('areplay');
+  af.onchange=()=>{const f=af.files[0]; if(!f) return; aud.src=URL.createObjectURL(f); aud.style.display='block'; ar.style.display='inline-block'; aud.play().catch(()=>{});};
+  ar.onclick=()=>{aud.currentTime=0; aud.play().catch(()=>{});};
+  // start
+  const h=parseInt((location.hash||'').replace('#s',''),10); show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
