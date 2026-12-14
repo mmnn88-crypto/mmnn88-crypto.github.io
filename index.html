@@ -267,7 +267,7 @@ body.hcm .phero:after,body.hcm .sban:after,body.hcm .les .top.hasph:before{backg
 
 <div class="adm" id="aCls"><div class="pn"><h3>الفصول والشعب <small>إعادة التسمية أو الدمج تُطبّق على كل النتائج</small></h3><div class="tblwrap"><table class="tbl" id="cTbl"></table></div></div></div>
 
-<div class="adm" id="aTch"><div class="pn"><h3>إضافة معلّم/ـة دون حساب</h3><p class="sub" style="color:var(--mut);font-size:13.5px;margin-top:0">يُنشأ رمز خاص يكتبه طلبته في ورقة العمل. من لديه حساب Claude تُشارَك معه المنصة بصلاحية «مساهم» من زر المشاركة، فيظهر هنا تلقائيًّا عند أول دخول.</p>
+<div class="adm" id="aTch"><div class="pn"><h3>إضافة معلّم/ـة دون حساب</h3><p class="sub" style="color:var(--mut);font-size:13.5px;margin-top:0">يُنشأ رمز خاص يكتبه طلبته في ورقة العمل. ويظهر المعلم المسجَّل هنا تلقائيًّا بعد اعتماده.</p>
 <div class="toolbar"><input id="tNew" placeholder="الاسم، مثال: أ. سارة" maxlength="40"><input id="tSch" placeholder="المدرسة أو الجهة (اختياري)" maxlength="60"><button class="ab pri" id="tAdd">إضافة وإنشاء رمز</button></div></div>
 <div class="pn"><h3>المعلّمون والمعلّمات <small id="tN"></small></h3><div class="tblwrap"><table class="tbl" id="tTbl"></table></div></div></div>
 
@@ -331,7 +331,7 @@ body.hcm .phero:after,body.hcm .sban:after,body.hcm .les .top.hasph:before{backg
 <li><b>لوحة الأوائل:</b> اختيار الشعبة أو الدرس، ثم «عرض على السبورة».</li></ol>
 <h2 style="margin-top:16px">تفعيل Microsoft Forms</h2><ol><li>إنشاء نموذج بسبعة أسئلة نصية قصيرة بهذه العناوين: الاسم، الشعبة، معرّف الدرس، الدرجة، الأنشطة، رمز التحقق، رمز المعلّم.</li>
 <li>من قائمة (…) اختيار «الحصول على عنوان URL مملوء مسبقًا»، وكتابة هذه القيم في الإجابات بالترتيب: <code>XXNAMEXX</code> <code>XXCLSXX</code> <code>XXLESSONXX</code> <code>XXSCOREXX</code> <code>XXDONEXX</code> <code>XXCODEXX</code> <code>XXTCODEXX</code>، ثم نسخ الرابط.</li>
-<li>يُرسل الرابط في المحادثة مع Claude ليفعّل زر الإرسال في كل الأوراق. تصل النتائج إلى ملف إكسل في الحساب، وتُستورد هنا بنسخ الصفوف.</li></ol>
+<li>يُرسل الرابط إلى إدارة المنصة ليُفعَّل زر الإرسال في كل الأوراق. تصل النتائج إلى ملف إكسل في الحساب، وتُستورد هنا بنسخ الصفوف.</li></ol>
 <h2 style="margin-top:16px">إضافة معلّم أو معلّمة</h2><ol><li>من زر المشاركة أعلى المنصة، تُرسل دعوة بالبريد الإلكتروني بصلاحية «محرر» (أو «مساهم» إن كان المدعوّ في المؤسسة نفسها).</li>
 <li>لا تُشارك المنصة برابط عام؛ فهي خاصة بالمالك والمدعوّين، والرابط العام يمنع المحررين المدعوّين من الحفظ.</li>
 <li>عند أول دخول يظهر للمدعوّ رمزه الخاص، ويظهر للمالك في تبويب «المستفيدون».</li></ol>
@@ -399,7 +399,7 @@ function rid(lesson,name,cls){return (lesson+'_'+hash(key4(name)+'|'+key4(cls))+
 function off(msg){document.querySelectorAll('.needdb').forEach(x=>x.innerHTML='<div class="note">'+msg+'</div>');document.querySelectorAll('.needdb2').forEach(x=>x.style.display='none');}
 
 function regForm(ref,d){const ss=[...new Set(LESSONS.map(l=>l.subj||'التفسير'))];const m=document.createElement('div');m.className='regm';
- m.innerHTML=`<div class="regb" role="dialog" aria-modal="true"><h2>تسجيل معلّم/ـة جديد</h2><p class="hint">حسابك في Claude يثبت هويتك وبريدك تلقائيًّا. أكمل البيانات ليعتمد حسابك من إدارة المنصة.</p>
+ m.innerHTML=`<div class="regb" role="dialog" aria-modal="true"><h2>تسجيل معلّم/ـة جديد</h2><p class="hint">أكمل البيانات ليعتمد حسابك من إدارة المنصة.</p>
  <label>الاسم الكامل</label><input id="rgN" maxlength="60">
  <label>المرحلة والصف</label><input id="rgS" maxlength="40" placeholder="مثال: ثالث ثانوي – المسار الشرعي">
  <label>المقررات التي أدرّسها</label><div class="rgc">${ss.map(x=>`<label class="ck"><input type="checkbox" value="${esc(x)}"> ${esc(x)}</label>`).join('')}</div>
@@ -415,7 +415,7 @@ function pendNote(d){const b=document.createElement('div');b.className='pendbar'
 let AP={},EM={};
 async function init(){
  try{user=await claude.use('user');db=await claude.use('db');}catch(e){}
- if(!db||!user){off('يلزم تسجيل الدخول إلى Claude لتظهر النتائج ولوحة الأوائل. المكتبة متاحة دائمًا.');$('#who').textContent='المكتبة متاحة · تسجيل الدخول للنتائج';return;}
+ if(!db||!user){document.querySelectorAll('.needdb,.needdb2').forEach(x=>x.style.display='none');['pImp','pRes','pLb'].forEach(k=>{const b=document.querySelector('nav [data-p="'+k+'"]');if(b)b.style.display='none';});$('#who').textContent='المكتبة متاحة للجميع';return;}
  me=await user.id();owner=!!(await user.isOwner());
  if(!me){off('تعذّر التعرف على الحساب في هذه النافذة.');return;}
  const ref=db.doc('t/'+me);
