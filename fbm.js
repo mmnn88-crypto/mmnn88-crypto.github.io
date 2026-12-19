@@ -208,7 +208,7 @@ async function accountBox() {
     status = `<div class="msg">رمزك الذي يكتبه طلبتك في خانة «رمز المعلّم/ـة» أول ورقة العمل أو الاختبار:
       <div style="font-size:2.2em;font-weight:800;letter-spacing:8px;text-align:center;color:#0f4c45;direction:ltr">${esc(code || '—')}</div>
       تصل نتائجهم إليك هنا عندما يضغطون «إرسال النتيجة إلى معلّمي».</div>
-      <div class="row"><button id="aRes">نتائج طلابي</button><button id="aLb">لوحة الأوائل</button>${admin ? '<button id="aAdm">لوحة الإدارة</button>' : ''}</div>`;
+      <div class="row"><button id="aRes">نتائج طلابي</button><button id="aLb">لوحة الأوائل</button><button id="aLk">روابط لطلابي</button>${admin ? '<button id="aAdm">لوحة الإدارة</button>' : ''}</div>`;
   }
   modal(`<h2>${esc((p && p.name) || 'حسابي')}</h2><div>${esc(u.email)}</div>${status}<div id="fbMsg" class="msg" style="display:none"></div>
   <div class="row"><button class="g" id="aOut">تسجيل الخروج</button><button class="g" id="fbClose">إغلاق</button></div>`);
@@ -219,6 +219,46 @@ async function accountBox() {
   if ($m('aAdm')) $m('aAdm').onclick = adminBox;
   if ($m('aRes')) $m('aRes').onclick = () => resultsBox(false);
   if ($m('aLb')) $m('aLb').onclick = () => resultsBox(true);
+  if ($m('aLk')) $m('aLk').onclick = () => linksBox(code);
+}
+
+
+// ---------- روابط لطلابي (برمز المعلّم) ----------
+let qrLib = null;
+function loadQR() {
+  if (qrLib) return qrLib;
+  qrLib = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'; sc.onload = () => res(window.qrcode); sc.onerror = rej; document.head.appendChild(sc); });
+  return qrLib;
+}
+function linksBox(code) {
+  const LS = (typeof LESSONS !== 'undefined') ? LESSONS : [];
+  const subs = [...new Set(LS.map(l => l.subj))];
+  const box = modal(`<h2>روابط لطلابي</h2><p style="margin:0">أرسل الرابط لطلابك بأي وسيلة (واتساب، منصة مدرستي، رسالة، أو رمز QR على السبورة). يفتح الرابط ورقة العمل ورمزك مكتوب فيها، فتصلك النتيجة بضغطة واحدة.</p>
+  <label>نوع الرابط</label><select id="kT"><option value="ws">ورقة عمل درس</option><option value="m">مركز القياس (الاختبارات القبلية والبعدية)</option><option value="rv">مركز المراجعة</option></select>
+  <div id="kWs"><label>المقرر</label><select id="kS">${subs.map(x => `<option>${esc(x)}</option>`).join('')}</select>
+  <label>الدرس</label><select id="kL"></select></div>
+  <label>الرابط</label><input id="kU" dir="ltr" readonly style="font-size:16px">
+  <div class="row"><button id="kC">نسخ الرابط</button><a id="kW" target="_blank" rel="noopener" style="font-weight:800;text-decoration:none;background:#25603f;color:#fff;border-radius:12px;padding:10px 18px">مشاركة واتساب</a><button class="g" id="kQ">رمز QR</button></div>
+  <div id="kQR" style="text-align:center;margin-top:10px"></div><div id="fbMsg" class="msg" style="display:none"></div>
+  <div class="row"><button class="g" id="rBack">رجوع</button><button class="g" id="fbClose">إغلاق</button></div>`);
+  $m('fbClose').onclick = closeModal; $m('rBack').onclick = accountBox;
+  const fillL = () => { const sv = $m('kS').value; $m('kL').innerHTML = LS.filter(l => l.subj === sv && l.ws).map(l => `<option value="${esc(l.ws)}">الدرس ${esc(l.n)}: ${esc(l.title)}</option>`).join(''); upd(); };
+  const upd = () => {
+    const t = $m('kT').value; $m('kWs').style.display = t === 'ws' ? '' : 'none';
+    let u = t === 'ws' ? ($m('kL').value || '') : t === 'm' ? HOME + 'measure/' : HOME + 'review/';
+    u = u ? u.split('#')[0] + '#t=' + code : '';
+    $m('kU').value = u; $m('kQR').innerHTML = '';
+    const label = t === 'ws' ? 'ورقة العمل: ' + ($m('kL').selectedOptions[0] ? $m('kL').selectedOptions[0].text : '') : t === 'm' ? 'مركز القياس' : 'مركز المراجعة';
+    $m('kW').href = 'https://wa.me/?text=' + encodeURIComponent(label + '\n' + u);
+  };
+  $m('kT').onchange = upd; $m('kS').onchange = fillL; $m('kL').onchange = upd;
+  $m('kC').onclick = async () => { try { await navigator.clipboard.writeText($m('kU').value); say('fbMsg', 'نُسخ الرابط.'); } catch (e) { $m('kU').select(); say('fbMsg', 'حدّد الرابط وانسخه.'); } };
+  $m('kQ').onclick = async () => {
+    try { const qr = await loadQR(); const q = qr(0, 'M'); q.addData($m('kU').value); q.make();
+      $m('kQR').innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }).replace('<svg ', '<svg style="width:min(320px,80vw);height:auto;background:#fff" ');
+    } catch (e) { say('fbMsg', 'تعذّر إنشاء الرمز الآن.', 1); }
+  };
+  fillL();
 }
 
 // ---------- نتائج الطلبة ولوحة الأوائل ----------
@@ -435,40 +475,56 @@ function parseResult(t) {
     title: (head || (first.includes(':') ? first.slice(first.indexOf(':') + 1).trim() : first)).slice(0, 120) || document.title
   };
 }
+const txtOf = el => (el.value !== undefined ? el.value : el.textContent) || '';
+function hideTeams(el) {
+  const box = el.closest('section,.card,.modal,.res,#result,#send,div') || el.parentElement;
+  const scope = (box && box.parentElement) || document.body;
+  if (el.tagName === 'TEXTAREA') el.style.display = 'none';
+  scope.querySelectorAll('p,a,button').forEach(x => {
+    if (x.closest('.fbsend')) return;
+    const t = x.textContent || '';
+    if (/تيمز|Teams/.test(t) || /^نسخ النتيجة/.test(t.trim()) || x.id === 'rform') x.style.display = 'none';
+  });
+}
 function attachSend(ta) {
   ta.dataset.fbSend = '1';
+  hideTeams(ta);
   const w = document.createElement('div');
   w.className = 'fbsend';
-  w.innerHTML = `<div style="font-weight:800;margin-bottom:6px">إرسال النتيجة إلى معلّمي مباشرة</div>
+  w.innerHTML = `<div style="font-size:1.25em;font-weight:800;margin-bottom:8px;color:#0f4c45">أرسل نتيجتي إلى معلّمي</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center">
-  <input class="fbT" maxlength="8" placeholder="رمز المعلّم/ـة" dir="ltr" style="font:inherit;font-size:20px;padding:8px 12px;border:2px solid #cfc6ad;border-radius:12px;width:170px;text-align:center;text-transform:uppercase">
-  <button class="fbS" style="font:inherit;font-weight:800;font-size:20px;border:0;border-radius:12px;padding:10px 20px;background:#0f4c45;color:#fff;cursor:pointer">إرسال النتيجة إلى معلّمي</button></div>
-  <div class="fbR" style="margin-top:6px;font-weight:700"></div>`;
-  w.style.cssText = 'margin:12px auto;padding:12px;border:2px solid #C9A24A;border-radius:16px;background:#fffdf7;color:#1d2b28;text-align:center;font-size:19px;max-width:640px';
+  <input class="fbT" maxlength="8" placeholder="رمز المعلّم/ـة" dir="ltr" style="font:inherit;font-size:22px;padding:10px 12px;border:2px solid #cfc6ad;border-radius:14px;width:180px;text-align:center;text-transform:uppercase;letter-spacing:3px">
+  <button class="fbS" style="font:inherit;font-weight:800;font-size:22px;border:0;border-radius:14px;padding:12px 26px;background:#0f4c45;color:#fff;cursor:pointer;box-shadow:0 4px 0 #0a332e">إرسال ✈</button></div>
+  <div class="fbR" style="margin-top:10px;font-weight:800;font-size:1.05em"></div>`;
+  w.style.cssText = 'margin:14px auto;padding:16px;border:3px solid #C9A24A;border-radius:20px;background:#fffdf7;color:#1d2b28;text-align:center;font-size:19px;max-width:640px';
   ta.insertAdjacentElement('afterend', w);
   const inp = w.querySelector('.fbT'), btn = w.querySelector('.fbS'), out = w.querySelector('.fbR');
-  const prefill = () => { const r = parseResult(ta.value); let t = r.tcode; if (!t) { try { t = localStorage.getItem('tcode') || ''; } catch (e) {} } if (t && !inp.value) inp.value = t; };
+  const prefill = () => { const r = parseResult(txtOf(ta)); let t = r.tcode; if (!t) { try { t = localStorage.getItem('tcode') || ''; } catch (e) {} } if (t && !inp.value) inp.value = t; };
   prefill();
   let last = '';
+  const done = () => { w.style.background = '#e7f4ee'; w.style.borderColor = '#2E7D68'; out.style.color = '#0f4c45'; out.innerHTML = '<div style="font-size:2.4em;line-height:1">✓</div>وصلت نتيجتك إلى معلّمك، أحسنت!'; btn.textContent = 'تم الإرسال'; };
   btn.onclick = async () => {
-    const r = parseResult(ta.value); const t = inp.value.trim().toUpperCase();
-    if (!t) { out.style.color = '#7a1d1d'; out.textContent = 'اكتب رمز المعلّم/ـة أولًا.'; return; }
-    if (last === ta.value + t) { out.style.color = '#0f4c45'; out.textContent = 'أُرسلت هذه النتيجة من قبل.'; return; }
+    const text = txtOf(ta); const r = parseResult(text); const t = inp.value.trim().toUpperCase();
+    if (!t) { out.style.color = '#7a1d1d'; out.textContent = 'اكتب رمز المعلّم/ـة أولًا.'; inp.focus(); return; }
+    if (last === text + t) { done(); return; }
     btn.disabled = true; out.style.color = '#1d2b28'; out.textContent = 'جارٍ الإرسال…';
     try {
       const c = await getDoc(doc(db, 'codes', t));
       if (!c.exists()) { out.style.color = '#7a1d1d'; out.textContent = 'الرمز غير صحيح، تأكد منه مع معلّمك.'; btn.disabled = false; return; }
       await addDoc(collection(db, 'results'), { t, tuid: c.data().uid, name: (r.name || '—').slice(0, 80), cls: r.cls.slice(0, 40), lesson: r.lesson.slice(0, 40),
-        title: r.title, got: r.got, of: r.of, pct: r.pct, code: r.code.slice(0, 20), text: ta.value.slice(0, 3000), page: location.pathname, at: serverTimestamp() });
+        title: r.title, got: r.got, of: r.of, pct: r.pct, code: r.code.slice(0, 20), text: text.slice(0, 3000), page: location.pathname, at: serverTimestamp() });
       try { localStorage.setItem('tcode', t); } catch (e) {}
-      last = ta.value + t; out.style.color = '#0f4c45'; out.textContent = 'وصلت نتيجتك إلى معلّمك ✓';
+      last = text + t; done();
     } catch (e) { out.style.color = '#7a1d1d'; out.textContent = 'تعذّر الإرسال، تأكد من الاتصال وأعد المحاولة.'; }
     btn.disabled = false;
   };
+  // تحديث عند تغيّر النتيجة (إعادة المحاولة)
+  let prev = txtOf(ta);
+  setInterval(() => { const n = txtOf(ta); if (n !== prev) { prev = n; last = ''; btn.textContent = 'إرسال ✈'; w.style.background = '#fffdf7'; w.style.borderColor = '#C9A24A'; out.textContent = ''; prefill(); } }, 1000);
 }
 if (!isHub) setInterval(() => {
-  document.querySelectorAll('textarea').forEach(ta => { if (!ta.dataset.fbSend && /الدرجة:/.test(ta.value) && ta.offsetParent) attachSend(ta); });
-}, 1200);
+  document.querySelectorAll('textarea,pre#out').forEach(ta => { if (!ta.dataset.fbSend && /الدرجة:/.test(txtOf(ta)) && (ta.offsetParent || ta.tagName === 'TEXTAREA')) attachSend(ta); });
+}, 1000);
 
 // ---------- زر الحساب في الصفحة الرئيسة ----------
 let acctBtn = null;
