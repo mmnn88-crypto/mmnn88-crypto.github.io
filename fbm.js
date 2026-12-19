@@ -424,13 +424,15 @@ function galleryForm() {
 function parseResult(t) {
   const g = (re) => { const m = t.match(re); return m ? m[1].trim() : ''; };
   const sc = t.match(/الدرجة:\s*(\d+)\s*من\s*(\d+)\s*\((\d+)%\)/);
-  const first = (t.split('\n')[0] || '').trim();
+  const lines = t.split('\n'), ni = lines.findIndex(l => /الاسم:/.test(l));
+  const first = (lines[0] || '').trim();
+  const head = (ni > 1 ? lines.slice(0, ni).map(x => x.trim()).filter(Boolean).join(' · ') : '');
   return {
     name: g(/الاسم:\s*([^\n—·]+)/), cls: g(/الشعبة:\s*([^\n—·]+)/),
     got: sc ? +sc[1] : null, of: sc ? +sc[2] : null, pct: sc ? +sc[3] : null,
-    code: g(/رمز التحقق:\s*(\S+)/), lesson: g(/معرّف الدرس:\s*(\S+)/) || pageId,
+    code: g(/رمز التحقق:\s*(\S+)/), lesson: g(/معرّف الدرس:\s*(\S+)/) || (head ? 'm' + [...head].reduce((h, c) => (Math.imul(h, 31) + c.codePointAt(0)) >>> 0, 7).toString(36) : pageId),
     tcode: g(/رمز المعلّم\/ـة:\s*(\S+)/).toUpperCase(),
-    title: (first.includes(':') ? first.slice(first.indexOf(':') + 1).trim() : first).slice(0, 120) || document.title
+    title: (head || (first.includes(':') ? first.slice(first.indexOf(':') + 1).trim() : first)).slice(0, 120) || document.title
   };
 }
 function attachSend(ta) {
