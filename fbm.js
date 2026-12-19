@@ -543,7 +543,7 @@ onAuthStateChanged(auth, u => paint(u));
 if (isHub) {
   // يبقى الزر ظاهرًا ولو أعاد سكربت الصفحة كتابة النص
   const who = document.getElementById('who');
-  if (who) new MutationObserver(() => { if (acctBtn && !who.contains(acctBtn)) { who.textContent = 'المكتبة متاحة للجميع'; who.appendChild(acctBtn); } }).observe(who, { childList: true });
+  if (who) new MutationObserver(() => { if (acctBtn && !who.querySelector('.fbacct')) { who.textContent = 'المكتبة متاحة للجميع'; who.appendChild(acctBtn); } }).observe(who, { childList: true });
 }
 
 // ---------- ربط الصفحة الرئيسة ----------
