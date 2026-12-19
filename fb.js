@@ -3,7 +3,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/fireba
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword,
   sendEmailVerification, sendPasswordResetEmail, signOut, reload } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, runTransaction, collection, query,
-  orderBy, limit, getDocs, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+  orderBy, limit, getDocs, serverTimestamp, addDoc, where } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 const app = initializeApp({
   apiKey: 'AIzaSyDhGRl2smnmPPaYYHa077vOwDF5vk0_zus',
@@ -178,56 +178,295 @@ function authBox(tab = 'in') {
 
 async function profile(u) { try { const s = await getDoc(doc(db, 'teachers', u.uid)); return s.exists() ? s.data() : null; } catch (e) { return null; } }
 
+// ---------- رمز المعلّم ----------
+const ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+async function ensureCode(u, p) {
+  if (p && p.code) return p.code;
+  for (let k = 0; k < 6; k++) {
+    let c = ''; for (let i = 0; i < 5; i++) c += ALPH[Math.floor(Math.random() * ALPH.length)];
+    try {
+      const ex = await getDoc(doc(db, 'codes', c)); if (ex.exists()) continue;
+      await setDoc(doc(db, 'codes', c), { uid: u.uid });
+      if (p) await updateDoc(doc(db, 'teachers', u.uid), { code: c });
+      else await setDoc(doc(db, 'teachers', u.uid), { name: '', school: '', email: u.email, approved: false, code: c, created: serverTimestamp() });
+      return c;
+    } catch (e) { if (k === 5) throw e; }
+  }
+  return null;
+}
+
 async function accountBox() {
   const u = auth.currentUser; if (!u) return authBox('in');
-  const p = await profile(u);
-  let status;
+  let p = await profile(u);
+  const admin = isAdmin(u), ok = admin || (p && p.approved);
+  let status, code = null;
   if (!u.emailVerified) status = `<div class="msg err">لم يُؤكَّد بريدك بعد. افتح رابط التأكيد المرسل إلى ${esc(u.email)}.</div>
     <div class="row"><button id="aRe">إعادة إرسال رابط التأكيد</button><button class="g" id="aChk">أكّدت بريدي</button></div>`;
-  else if (isAdmin(u)) status = `<div class="msg">أنت مديرة المنصة.</div><div class="row"><button id="aAdm">لوحة الإدارة</button></div>`;
-  else if (p && p.approved) status = `<div class="msg">حسابك مؤكَّد ومعتمد.</div>`;
-  else status = `<div class="msg">تم تأكيد بريدك، وحسابك بانتظار اعتماد إدارة المنصة.</div>`;
+  else if (!ok) status = `<div class="msg">تم تأكيد بريدك، وحسابك بانتظار اعتماد إدارة المنصة. بعد الاعتماد يظهر هنا رمزك الذي يكتبه طلبتك في أوراق العمل.</div>`;
+  else {
+    try { code = await ensureCode(u, p); } catch (e) { code = null; }
+    status = `<div class="msg">رمزك الذي يكتبه طلبتك في خانة «رمز المعلّم/ـة» أول ورقة العمل أو الاختبار:
+      <div style="font-size:2.2em;font-weight:800;letter-spacing:8px;text-align:center;color:#0f4c45;direction:ltr">${esc(code || '—')}</div>
+      تصل نتائجهم إليك هنا عندما يضغطون «إرسال النتيجة إلى معلّمي».</div>
+      <div class="row"><button id="aRes">نتائج طلابي</button><button id="aLb">لوحة الأوائل</button>${admin ? '<button id="aAdm">لوحة الإدارة</button>' : ''}</div>`;
+  }
   modal(`<h2>${esc((p && p.name) || 'حسابي')}</h2><div>${esc(u.email)}</div>${status}<div id="fbMsg" class="msg" style="display:none"></div>
   <div class="row"><button class="g" id="aOut">تسجيل الخروج</button><button class="g" id="fbClose">إغلاق</button></div>`);
   $m('fbClose').onclick = closeModal;
   $m('aOut').onclick = async () => { await signOut(auth); closeModal(); };
   if ($m('aRe')) $m('aRe').onclick = async () => { try { await sendEmailVerification(u, { url: HOME }); say('fbMsg', 'أُعيد إرسال الرابط.'); } catch (e) { say('fbMsg', errText(e), 1); } };
-  if ($m('aChk')) $m('aChk').onclick = async () => { await reload(u); await u.getIdToken(true); paint(u); accountBox(); };
+  if ($m('aChk')) $m('aChk').onclick = async () => { await reload(u); await u.getIdToken(true); paint(auth.currentUser); accountBox(); };
   if ($m('aAdm')) $m('aAdm').onclick = adminBox;
+  if ($m('aRes')) $m('aRes').onclick = () => resultsBox(false);
+  if ($m('aLb')) $m('aLb').onclick = () => resultsBox(true);
 }
 
+// ---------- نتائج الطلبة ولوحة الأوائل ----------
+const fmtDate = t => { try { return (t && t.toDate ? t.toDate() : new Date()).toLocaleDateString('ar-SA', { month: 'short', day: 'numeric' }); } catch (e) { return ''; } };
+async function loadResults(all) {
+  const u = auth.currentUser;
+  const q = all ? query(collection(db, 'results'), limit(3000)) : query(collection(db, 'results'), where('tuid', '==', u.uid), limit(3000));
+  const qs = await getDocs(q); const rows = [];
+  qs.forEach(d => rows.push({ id: d.id, ...d.data() }));
+  rows.sort((a, b) => ((b.at && b.at.seconds) || 0) - ((a.at && a.at.seconds) || 0));
+  return rows;
+}
+async function resultsBox(board) {
+  const u = auth.currentUser; const admin = isAdmin(u);
+  const box = modal(`<h2>${board ? 'لوحة الأوائل' : 'نتائج طلابي'}</h2>
+  <div class="row" style="margin-top:0">${admin ? '<label style="margin:0"><input type="checkbox" id="rAll" style="width:auto"> كل المعلمين</label>' : ''}
+  <select id="rCls" style="max-width:200px"></select><select id="rLes" style="max-width:320px"></select></div>
+  <div id="rBody" style="margin-top:10px">جارٍ التحميل…</div>
+  <div class="row">${board ? '<button id="rFull">عرض على السبورة</button>' : '<button id="rCsv">تنزيل النتائج (Excel)</button>'}<button class="g" id="rBack">رجوع</button><button class="g" id="fbClose">إغلاق</button></div>`);
+  box.style.width = 'min(980px,96vw)';
+  $m('fbClose').onclick = closeModal; $m('rBack').onclick = accountBox;
+  let rows = [];
+  const fill = () => {
+    const cls = [...new Set(rows.map(r => r.cls).filter(Boolean))].sort();
+    const les = [...new Map(rows.map(r => [r.lesson || r.title, r.title || r.lesson])).entries()];
+    const cv = $m('rCls').value, lv = $m('rLes').value;
+    $m('rCls').innerHTML = '<option value="">كل الشعب</option>' + cls.map(c => `<option${c === cv ? ' selected' : ''}>${esc(c)}</option>`).join('');
+    $m('rLes').innerHTML = '<option value="">كل الدروس والاختبارات</option>' + les.map(([k, t]) => `<option value="${esc(k)}"${k === lv ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  };
+  const view = () => {
+    const cv = $m('rCls').value, lv = $m('rLes').value;
+    const R = rows.filter(r => (!cv || r.cls === cv) && (!lv || (r.lesson || r.title) === lv));
+    if (!R.length) { $m('rBody').innerHTML = '<div class="msg">لا توجد نتائج بعد. عندما يرسل طلبتك نتائجهم برمزك تظهر هنا.</div>'; return R; }
+    if (board) {
+      const best = new Map();
+      R.forEach(r => { const k = r.name + '|' + (r.lesson || r.title); const b = best.get(k); if (!b || (r.pct || 0) > (b.pct || 0)) best.set(k, r); });
+      const pts = new Map();
+      best.forEach(r => { const p = pts.get(r.name) || { name: r.name, cls: r.cls, s: 0, n: 0 }; p.s += r.pct || 0; p.n++; pts.set(r.name, p); });
+      const top = [...pts.values()].sort((a, b) => b.s - a.s).slice(0, 10);
+      $m('rBody').innerHTML = `<table><tr><th>#</th><th>الاسم</th><th>الشعبة</th><th>${lv ? 'النسبة' : 'النقاط'}</th></tr>` +
+        top.map((p, i) => `<tr><td>${nf(i + 1)}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.cls)}</td><td>${nf(p.s)}${lv ? '٪' : ''}</td></tr>`).join('') + '</table>' +
+        (lv ? '' : '<div class="msg">النقاط: مجموع أعلى نسبة للطالب في كل درس.</div>');
+      return R;
+    }
+    $m('rBody').innerHTML = `<div>عدد النتائج: ${nf(R.length)}</div><table><tr><th>الاسم</th><th>الشعبة</th><th>الدرس</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th><th></th></tr>` +
+      R.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.cls)}</td><td>${esc(r.title || r.lesson)}</td><td>${r.of ? nf(r.got) + ' من ' + nf(r.of) : ''}</td><td>${r.pct != null ? nf(r.pct) + '٪' : ''}</td><td>${fmtDate(r.at)}</td><td><button class="r" data-rd="${r.id}" style="padding:4px 10px">حذف</button></td></tr>`).join('') + '</table>';
+    $m('rBody').querySelectorAll('[data-rd]').forEach(b => b.onclick = async () => { if (!confirm('حذف هذه النتيجة؟')) return; await deleteDoc(doc(db, 'results', b.dataset.rd)); rows = rows.filter(r => r.id !== b.dataset.rd); view(); });
+    return R;
+  };
+  const load = async () => {
+    $m('rBody').textContent = 'جارٍ التحميل…';
+    try { rows = await loadResults($m('rAll') && $m('rAll').checked); fill(); view(); }
+    catch (e) { $m('rBody').innerHTML = '<div class="msg err">تعذّر تحميل النتائج.</div>'; }
+  };
+  $m('rCls').onchange = view; $m('rLes').onchange = view;
+  if ($m('rAll')) $m('rAll').onchange = load;
+  if ($m('rCsv')) $m('rCsv').onclick = () => {
+    const R = view(); const lines = [['الاسم', 'الشعبة', 'الدرس', 'الدرجة', 'من', 'النسبة', 'رمز التحقق', 'التاريخ']]
+      .concat(R.map(r => [r.name, r.cls, r.title || r.lesson, r.got, r.of, r.pct, r.code, fmtDate(r.at)]));
+    const csv = '\ufeff' + lines.map(a => a.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'نتائج-الطلبة.csv'; a.click();
+  };
+  if ($m('rFull')) $m('rFull').onclick = () => {
+    const b = document.querySelector('#fbModal .fbb'); b.style.width = '100vw'; b.style.maxHeight = '100vh'; b.style.height = '100vh'; b.style.borderRadius = '0'; b.style.fontSize = '32px';
+    try { b.requestFullscreen && b.requestFullscreen(); } catch (e) {}
+  };
+  load();
+}
+
+// ---------- لوحة الإدارة ----------
 async function adminBox() {
   const box = modal(`<h2>لوحة الإدارة</h2>
-  <div class="tabs"><button id="gT" class="on">المعلمون</button><button id="gV">الأكثر مشاهدة</button></div>
-  <div id="gBody">جارٍ التحميل…</div><div class="row"><button class="g" id="fbClose">إغلاق</button></div>`);
-  $m('fbClose').onclick = closeModal;
+  <div class="tabs"><button id="gT" class="on">المعلمون</button><button id="gM">الرسائل</button><button id="gG">المعرض</button><button id="gV">الأكثر مشاهدة</button></div>
+  <div id="gBody">جارٍ التحميل…</div><div class="row"><button class="g" id="rBack">رجوع</button><button class="g" id="fbClose">إغلاق</button></div>`);
+  box.style.width = 'min(980px,96vw)';
+  $m('fbClose').onclick = closeModal; $m('rBack').onclick = accountBox;
+  const tab = id => ['gT', 'gM', 'gG', 'gV'].forEach(x => $m(x).className = x === id ? 'on' : '');
+  const fail = () => $m('gBody').innerHTML = '<div class="msg err">تعذّر التحميل.</div>';
   const teachers = async () => {
-    $m('gT').className = 'on'; $m('gV').className = '';
+    tab('gT');
     try {
-      const qs = await getDocs(query(collection(db, 'teachers'), orderBy('created', 'desc'), limit(300)));
-      if (qs.empty) { $m('gBody').innerHTML = '<div class="msg">لا يوجد معلمون مسجَّلون بعد.</div>'; return; }
-      let h = `<div>عدد المسجَّلين: ${nf(qs.size)}</div><table><tr><th>الاسم</th><th>المدرسة</th><th>البريد</th><th>الحالة</th><th></th></tr>`;
-      qs.forEach(d => { const t = d.data();
-        h += `<tr><td>${esc(t.name)}</td><td>${esc(t.school)}</td><td dir="ltr">${esc(t.email)}</td><td>${t.approved ? 'معتمد' : 'بانتظار الاعتماد'}</td>
-        <td><button data-ap="${d.id}" data-v="${t.approved ? 0 : 1}" class="${t.approved ? 'g' : ''}">${t.approved ? 'إلغاء الاعتماد' : 'اعتماد'}</button>
-        <button class="r" data-del="${d.id}">حذف</button></td></tr>`; });
+      const qs = await getDocs(query(collection(db, 'teachers'), limit(500)));
+      const T = []; qs.forEach(d => T.push({ id: d.id, ...d.data() }));
+      T.sort((a, b) => (a.approved === b.approved ? 0 : a.approved ? 1 : -1));
+      if (!T.length) { $m('gBody').innerHTML = '<div class="msg">لا يوجد معلمون مسجَّلون بعد.</div>'; return; }
+      let h = `<div>عدد المسجَّلين: ${nf(T.length)} · بانتظار الاعتماد: ${nf(T.filter(t => !t.approved).length)}</div><table><tr><th>الاسم</th><th>المدرسة</th><th>البريد</th><th>الرمز</th><th>الحالة</th><th></th></tr>`;
+      T.forEach(t => {
+        h += `<tr><td>${esc(t.name)}</td><td>${esc(t.school)}</td><td dir="ltr">${esc(t.email)}</td><td dir="ltr">${esc(t.code || '')}</td><td>${t.approved ? 'معتمد' : 'بانتظار الاعتماد'}</td>
+        <td><button data-ap="${t.id}" data-v="${t.approved ? 0 : 1}" class="${t.approved ? 'g' : ''}">${t.approved ? 'إلغاء الاعتماد' : 'اعتماد'}</button>
+        <button class="r" data-del="${t.id}">حذف</button></td></tr>`;
+      });
       $m('gBody').innerHTML = h + '</table>';
       $m('gBody').querySelectorAll('[data-ap]').forEach(b => b.onclick = async () => { await updateDoc(doc(db, 'teachers', b.dataset.ap), { approved: b.dataset.v === '1' }); teachers(); });
       $m('gBody').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (confirm('حذف هذا المعلم من القائمة؟')) { await deleteDoc(doc(db, 'teachers', b.dataset.del)); teachers(); } });
-    } catch (e) { $m('gBody').innerHTML = '<div class="msg err">تعذّر تحميل القائمة.</div>'; }
+    } catch (e) { fail(); }
+  };
+  const messages = async () => {
+    tab('gM');
+    try {
+      const qs = await getDocs(query(collection(db, 'messages'), limit(500)));
+      const M = []; qs.forEach(d => M.push({ id: d.id, ...d.data() }));
+      M.sort((a, b) => ((b.at && b.at.seconds) || 0) - ((a.at && a.at.seconds) || 0));
+      if (!M.length) { $m('gBody').innerHTML = '<div class="msg">لا توجد رسائل.</div>'; return; }
+      $m('gBody').innerHTML = M.map(m => `<div class="msg" style="background:#fff;border:1px solid #e4dcc6">
+        <div><b>${esc(m.kind)}</b> · ${esc(m.name)} · <span dir="ltr">${esc(m.email)}</span> · ${fmtDate(m.at)}</div>
+        <div style="white-space:pre-wrap;margin-top:6px">${esc(m.msg)}</div>
+        <div class="row" style="margin-top:8px">${m.email ? `<a href="mailto:${esc(m.email)}" style="font-weight:700">الرد بالبريد</a>` : ''}<button class="r" data-md="${m.id}" style="padding:4px 12px">حذف</button></div></div>`).join('');
+      $m('gBody').querySelectorAll('[data-md]').forEach(b => b.onclick = async () => { if (confirm('حذف الرسالة؟')) { await deleteDoc(doc(db, 'messages', b.dataset.md)); messages(); } });
+    } catch (e) { fail(); }
+  };
+  const gallery = async () => {
+    tab('gG');
+    try {
+      const qs = await getDocs(query(collection(db, 'gallery'), limit(500)));
+      const G = []; qs.forEach(d => G.push({ id: d.id, ...d.data() }));
+      G.sort((a, b) => (a.ok === b.ok ? 0 : a.ok ? 1 : -1));
+      if (!G.length) { $m('gBody').innerHTML = '<div class="msg">لا توجد أعمال مرسلة بعد.</div>'; return; }
+      $m('gBody').innerHTML = G.map(g => `<div class="msg" style="background:#fff;border:1px solid #e4dcc6"><b>${esc(g.title)}</b> · ${esc(g.author)} ${esc(g.cls)} · ${g.ok ? 'منشور' : 'بانتظار الإجازة'}
+        <div style="white-space:pre-wrap;margin-top:6px">${esc(g.text)}</div>${g.url ? `<div dir="ltr">${esc(g.url)}</div>` : ''}
+        <div class="row" style="margin-top:8px"><button data-go="${g.id}" data-v="${g.ok ? 0 : 1}" class="${g.ok ? 'g' : ''}">${g.ok ? 'إخفاء' : 'إجازة ونشر'}</button><button class="r" data-gd="${g.id}">حذف</button></div></div>`).join('');
+      $m('gBody').querySelectorAll('[data-go]').forEach(b => b.onclick = async () => { await updateDoc(doc(db, 'gallery', b.dataset.go), { ok: b.dataset.v === '1' }); gallery(); });
+      $m('gBody').querySelectorAll('[data-gd]').forEach(b => b.onclick = async () => { if (confirm('حذف العمل؟')) { await deleteDoc(doc(db, 'gallery', b.dataset.gd)); gallery(); } });
+    } catch (e) { fail(); }
   };
   const views = async () => {
-    $m('gV').className = 'on'; $m('gT').className = '';
+    tab('gV');
     try {
       const qs = await getDocs(query(collection(db, 'counts'), orderBy('n', 'desc'), limit(60)));
       let h = '<table><tr><th>الصفحة</th><th>المشاهدات</th></tr>';
       qs.forEach(d => { const id = d.id; const name = id === 'site' ? 'زيارات الموقع' : id === 'views_total' ? 'مجموع مشاهدات العروض' : id.replace(/^p_/, '');
         h += `<tr><td>${esc(name)}</td><td>${nf(d.data().n)}</td></tr>`; });
       $m('gBody').innerHTML = h + '</table>';
-    } catch (e) { $m('gBody').innerHTML = '<div class="msg err">تعذّر تحميل الإحصاءات.</div>'; }
+    } catch (e) { fail(); }
   };
-  $m('gT').onclick = teachers; $m('gV').onclick = views; teachers();
+  $m('gT').onclick = teachers; $m('gM').onclick = messages; $m('gG').onclick = gallery; $m('gV').onclick = views; teachers();
 }
+
+// ---------- نموذج التواصل ----------
+const KINDS = ['استفسار', 'اقتراح', 'رأي في درس', 'ملاحظة على محتوى', 'مشكلة تقنية'];
+function contactBox(kind) {
+  modal(`<h2>تواصل معنا</h2><p style="margin:0">تصل رسالتك إلى إدارة المنصة مباشرة.</p>
+  <label>نوع الرسالة</label><select id="cK">${KINDS.map(k => `<option${k === kind ? ' selected' : ''}>${k}</option>`).join('')}</select>
+  <label>الاسم</label><input id="cN" maxlength="80" autocomplete="name">
+  <label>بريدك للرد (اختياري)</label><input id="cE" type="email" dir="ltr" maxlength="120" autocomplete="email">
+  <label>الرسالة</label><textarea id="cM" maxlength="3000" style="width:100%;box-sizing:border-box;font:inherit;min-height:140px;padding:10px 12px;border:2px solid #cfc6ad;border-radius:12px"></textarea>
+  <input id="cH" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
+  <div id="fbMsg" class="msg" style="display:none"></div>
+  <div class="row"><button id="cGo">إرسال</button><button class="g" id="fbClose">إغلاق</button></div>`);
+  $m('fbClose').onclick = closeModal;
+  const u = auth.currentUser; if (u && u.email) $m('cE').value = u.email;
+  $m('cGo').onclick = async () => {
+    const name = $m('cN').value.trim(), email = $m('cE').value.trim(), msg = $m('cM').value.trim();
+    if ($m('cH').value) return closeModal();
+    if (msg.length < 5) return say('fbMsg', 'اكتب رسالتك أولًا.', 1);
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('fbMsg', 'صيغة البريد غير صحيحة.', 1);
+    let n = 0; try { n = +sessionStorage.getItem('fb:msgs') || 0; } catch (e) {}
+    if (n >= 5) return say('fbMsg', 'أرسلت عدة رسائل، شكرًا لك. حاول لاحقًا.', 1);
+    $m('cGo').disabled = true;
+    try {
+      await addDoc(collection(db, 'messages'), { kind: $m('cK').value, name, email, msg, page: location.pathname, at: serverTimestamp() });
+      try { sessionStorage.setItem('fb:msgs', n + 1); } catch (e) {}
+      say('fbMsg', 'وصلت رسالتك، شكرًا لك. سيُرد عليك على بريدك إن كتبته.');
+    } catch (e) { $m('cGo').disabled = false; say('fbMsg', 'تعذّر الإرسال، أعد المحاولة.', 1); }
+  };
+}
+window.ebdaaContact = contactBox;
+
+// ---------- معرض المشاريع ----------
+async function renderGallery() {
+  const list = document.getElementById('gList'); if (!list) return;
+  try {
+    const qs = await getDocs(query(collection(db, 'gallery'), where('ok', '==', true), limit(200)));
+    const G = []; qs.forEach(d => G.push(d.data()));
+    G.sort((a, b) => ((b.at && b.at.seconds) || 0) - ((a.at && a.at.seconds) || 0));
+    list.innerHTML = G.length ? G.map(g => `<div class="card" style="margin:0"><h3 style="margin:0 0 4px">${esc(g.title)}</h3><div class="mini">${esc(g.author)}${g.cls ? ' · ' + esc(g.cls) : ''}</div>
+      <p style="white-space:pre-wrap">${esc(g.text)}</p>${g.url && /^https?:\/\//.test(g.url) ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">فتح العمل</a>` : ''}</div>`).join('')
+      : '<div class="note" style="grid-column:1/-1">لا توجد أعمال منشورة بعد. ستظهر هنا أعمال الطلبة بعد إجازتها.</div>';
+  } catch (e) { list.innerHTML = ''; }
+}
+function galleryForm() {
+  const u = auth.currentUser;
+  modal(`<h2>إضافة عمل إلى المعرض</h2><p style="margin:0">يُنشر العمل بعد إجازته من إدارة المنصة. يكفي الاسم الأول والشعبة حفاظًا على الخصوصية.</p>
+  <label>عنوان العمل</label><input id="wT" maxlength="120">
+  <label>الاسم الأول للطالب/ـة</label><input id="wA" maxlength="40">
+  <label>الشعبة والمقرر</label><input id="wC" maxlength="60">
+  <label>ملخص العمل أو نصه</label><textarea id="wX" maxlength="1500" style="width:100%;box-sizing:border-box;font:inherit;min-height:120px;padding:10px 12px;border:2px solid #cfc6ad;border-radius:12px"></textarea>
+  <label>رابط العمل إن وُجد</label><input id="wU" dir="ltr" maxlength="300">
+  <div id="fbMsg" class="msg" style="display:none"></div>
+  <div class="row"><button id="wGo">إرسال للإجازة</button><button class="g" id="fbClose">إغلاق</button></div>`);
+  $m('fbClose').onclick = closeModal;
+  $m('wGo').onclick = async () => {
+    const title = $m('wT').value.trim(), text = $m('wX').value.trim();
+    if (!title || !text) return say('fbMsg', 'اكتب العنوان والملخص.', 1);
+    $m('wGo').disabled = true;
+    try {
+      await addDoc(collection(db, 'gallery'), { title, author: $m('wA').value.trim(), cls: $m('wC').value.trim(), text, url: $m('wU').value.trim(), uid: u.uid, ok: false, at: serverTimestamp() });
+      say('fbMsg', 'أُرسل العمل، وسيظهر في المعرض بعد إجازته.');
+    } catch (e) { $m('wGo').disabled = false; say('fbMsg', 'تعذّر الإرسال. يلزم أن يكون حسابك معتمدًا.', 1); }
+  };
+}
+
+// ---------- إرسال النتيجة من ورقة العمل والاختبار ----------
+function parseResult(t) {
+  const g = (re) => { const m = t.match(re); return m ? m[1].trim() : ''; };
+  const sc = t.match(/الدرجة:\s*(\d+)\s*من\s*(\d+)\s*\((\d+)%\)/);
+  const first = (t.split('\n')[0] || '').trim();
+  return {
+    name: g(/الاسم:\s*([^\n—·]+)/), cls: g(/الشعبة:\s*([^\n—·]+)/),
+    got: sc ? +sc[1] : null, of: sc ? +sc[2] : null, pct: sc ? +sc[3] : null,
+    code: g(/رمز التحقق:\s*(\S+)/), lesson: g(/معرّف الدرس:\s*(\S+)/) || pageId,
+    tcode: g(/رمز المعلّم\/ـة:\s*(\S+)/).toUpperCase(),
+    title: (first.includes(':') ? first.slice(first.indexOf(':') + 1).trim() : first).slice(0, 120) || document.title
+  };
+}
+function attachSend(ta) {
+  ta.dataset.fbSend = '1';
+  const w = document.createElement('div');
+  w.className = 'fbsend';
+  w.innerHTML = `<div style="font-weight:800;margin-bottom:6px">إرسال النتيجة إلى معلّمي مباشرة</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center">
+  <input class="fbT" maxlength="8" placeholder="رمز المعلّم/ـة" dir="ltr" style="font:inherit;font-size:20px;padding:8px 12px;border:2px solid #cfc6ad;border-radius:12px;width:170px;text-align:center;text-transform:uppercase">
+  <button class="fbS" style="font:inherit;font-weight:800;font-size:20px;border:0;border-radius:12px;padding:10px 20px;background:#0f4c45;color:#fff;cursor:pointer">إرسال النتيجة إلى معلّمي</button></div>
+  <div class="fbR" style="margin-top:6px;font-weight:700"></div>`;
+  w.style.cssText = 'margin:12px auto;padding:12px;border:2px solid #C9A24A;border-radius:16px;background:#fffdf7;color:#1d2b28;text-align:center;font-size:19px;max-width:640px';
+  ta.insertAdjacentElement('afterend', w);
+  const inp = w.querySelector('.fbT'), btn = w.querySelector('.fbS'), out = w.querySelector('.fbR');
+  const prefill = () => { const r = parseResult(ta.value); let t = r.tcode; if (!t) { try { t = localStorage.getItem('tcode') || ''; } catch (e) {} } if (t && !inp.value) inp.value = t; };
+  prefill();
+  let last = '';
+  btn.onclick = async () => {
+    const r = parseResult(ta.value); const t = inp.value.trim().toUpperCase();
+    if (!t) { out.style.color = '#7a1d1d'; out.textContent = 'اكتب رمز المعلّم/ـة أولًا.'; return; }
+    if (last === ta.value + t) { out.style.color = '#0f4c45'; out.textContent = 'أُرسلت هذه النتيجة من قبل.'; return; }
+    btn.disabled = true; out.style.color = '#1d2b28'; out.textContent = 'جارٍ الإرسال…';
+    try {
+      const c = await getDoc(doc(db, 'codes', t));
+      if (!c.exists()) { out.style.color = '#7a1d1d'; out.textContent = 'الرمز غير صحيح، تأكد منه مع معلّمك.'; btn.disabled = false; return; }
+      await addDoc(collection(db, 'results'), { t, tuid: c.data().uid, name: (r.name || '—').slice(0, 80), cls: r.cls.slice(0, 40), lesson: r.lesson.slice(0, 40),
+        title: r.title, got: r.got, of: r.of, pct: r.pct, code: r.code.slice(0, 20), text: ta.value.slice(0, 3000), page: location.pathname, at: serverTimestamp() });
+      try { localStorage.setItem('tcode', t); } catch (e) {}
+      last = ta.value + t; out.style.color = '#0f4c45'; out.textContent = 'وصلت نتيجتك إلى معلّمك ✓';
+    } catch (e) { out.style.color = '#7a1d1d'; out.textContent = 'تعذّر الإرسال، تأكد من الاتصال وأعد المحاولة.'; }
+    btn.disabled = false;
+  };
+}
+if (!isHub) setInterval(() => {
+  document.querySelectorAll('textarea').forEach(ta => { if (!ta.dataset.fbSend && /الدرجة:/.test(ta.value) && ta.offsetParent) attachSend(ta); });
+}, 1200);
 
 // ---------- زر الحساب في الصفحة الرئيسة ----------
 let acctBtn = null;
@@ -245,4 +484,17 @@ if (isHub) {
   // يبقى الزر ظاهرًا ولو أعاد سكربت الصفحة كتابة النص
   const who = document.getElementById('who');
   if (who) new MutationObserver(() => { if (acctBtn && !who.contains(acctBtn)) { who.textContent = 'المكتبة متاحة للجميع'; who.appendChild(acctBtn); } }).observe(who, { childList: true });
+}
+
+// ---------- ربط الصفحة الرئيسة ----------
+window.ebdaaAccount = () => auth.currentUser ? accountBox() : authBox('in');
+window.ebdaaGallery = () => galleryForm();
+if (isHub) {
+  renderGallery();
+  onAuthStateChanged(auth, async u => {
+    const b = document.getElementById('gAdd'); if (!b) return;
+    let ok = isAdmin(u);
+    if (!ok && u && u.emailVerified) { const p = await profile(u); ok = !!(p && p.approved); }
+    b.style.display = ok ? '' : 'none';
+  });
 }
