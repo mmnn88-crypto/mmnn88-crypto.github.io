@@ -230,8 +230,10 @@ function loadQR() {
   qrLib = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'; sc.onload = () => res(window.qrcode); sc.onerror = rej; document.head.appendChild(sc); });
   return qrLib;
 }
-function linksBox(code) {
-  const LS = (typeof LESSONS !== 'undefined') ? LESSONS : [];
+let LSC = null;
+async function linksBox(code) {
+  if (!LSC) { try { LSC = await (await fetch(HOME + 'lessons.json')).json(); } catch (e) { LSC = []; } }
+  const LS = LSC;
   const subs = [...new Set(LS.map(l => l.subj))];
   const box = modal(`<h2>روابط لطلابي</h2><p style="margin:0">أرسل الرابط لطلابك بأي وسيلة (واتساب، منصة مدرستي، رسالة، أو رمز QR على السبورة). يفتح الرابط ورقة العمل ورمزك مكتوب فيها، فتصلك النتيجة بضغطة واحدة.</p>
   <label>نوع الرابط</label><select id="kT"><option value="ws">ورقة عمل درس</option><option value="m">مركز القياس (الاختبارات القبلية والبعدية)</option><option value="rv">مركز المراجعة</option></select>
