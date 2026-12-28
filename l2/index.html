@@ -696,4 +696,8 @@ var bar=document.getElementById('bar');if(bar){var b=document.createElement('but
  b.textContent=lab();b.title='تكبير خط الشرائح لعرضه على السبورة';
  b.onclick=function(){var i=0;for(;i<OPTS.length;i++)if(OPTS[i][0]===MAX)break;MAX=OPTS[(i+1)%OPTS.length][0];try{localStorage.setItem(KEY,MAX)}catch(e){}b.textContent=lab();fit(cur());};
  var nb=document.getElementById('notesBtn');if(nb)nb.parentNode.insertBefore(b,nb);else bar.appendChild(b);}
-})();</script></body></html>
+})();</script><script>(function(){function hook(){var say=document.getElementById('chSay');if(!say||say.dataset.nx)return;say.dataset.nx=1;
+new MutationObserver(function(){var t=say.textContent||'';if(!/أحسنتم|الإجابة الصحيحة/.test(t)||say.querySelector('.nx2'))return;var nx=document.getElementById('chNx');if(!nx)return;
+var b=document.createElement('button');b.className='btn gold nx2';b.textContent=nx.textContent;b.style.cssText='display:block;margin:14px auto 0;font-size:30px;padding:12px 34px';
+b.onclick=function(e){e.stopPropagation();nx.click();var w=document.getElementById('chW');if(w)w.scrollTop=0;};say.appendChild(b);setTimeout(function(){b.scrollIntoView({block:'center',behavior:'smooth'})},400);}).observe(say,{childList:true,characterData:true,subtree:true});}
+new MutationObserver(hook).observe(document.body,{childList:true,subtree:true});})();</script></body></html>
