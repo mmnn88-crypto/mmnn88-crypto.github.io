@@ -306,7 +306,8 @@ async function resultsBox(board) {
       return R;
     }
     $m('rBody').innerHTML = `<div>عدد النتائج: ${nf(R.length)}</div><table><tr><th>الاسم</th><th>الشعبة</th><th>الدرس</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th><th></th></tr>` +
-      R.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.cls)}</td><td>${esc(r.title || r.lesson)}</td><td>${r.of ? nf(r.got) + ' من ' + nf(r.of) : ''}</td><td>${r.pct != null ? nf(r.pct) + '٪' : ''}</td><td>${fmtDate(r.at)}</td><td><button class="r" data-rd="${r.id}" style="padding:4px 10px">حذف</button></td></tr>`).join('') + '</table>';
+      R.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.cls)}</td><td>${esc(r.title || r.lesson)}</td><td>${r.of ? nf(r.got) + ' من ' + nf(r.of) : ''}</td><td>${r.pct != null ? nf(r.pct) + '٪' : ''}</td><td>${fmtDate(r.at)}</td><td>${r.text && /^رسالة الأثر/.test(r.text) ? `<button data-rt="${r.id}" style="padding:4px 10px">التفاصيل</button> ` : ''}<button class="r" data-rd="${r.id}" style="padding:4px 10px">حذف</button></td></tr>`).join('') + '</table><div id="rTxt"></div>';
+    $m('rBody').querySelectorAll('[data-rt]').forEach(b => b.onclick = () => { const r = rows.find(x => x.id === b.dataset.rt); if (!r) return; const t = $m('rTxt'); t.innerHTML = `<div class="msg" style="white-space:pre-wrap;text-align:right;background:#fffbf0;border:2px solid #C9A24A;margin-top:12px;line-height:1.9">${esc(r.text)}</div>`; t.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     $m('rBody').querySelectorAll('[data-rd]').forEach(b => b.onclick = async () => { if (!confirm('حذف هذه النتيجة؟')) return; await deleteDoc(doc(db, 'results', b.dataset.rd)); rows = rows.filter(r => r.id !== b.dataset.rd); view(); });
     return R;
   };
