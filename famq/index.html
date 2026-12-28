@@ -45,7 +45,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .note{font-size:16px;color:#66747A;text-align:center;margin-top:8px}
 footer{text-align:center;color:#66747A;font-size:16px;padding:10px 0 40px}
 @media (max-width:760px){ol.tl,.vals,.week,.who{grid-template-columns:1fr}.card,section.sec{padding:22px 18px}}
-@media print{body{background:#fff;font-size:15pt}.hero{background:#0B3B36!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 0 30px}.card{margin-top:0}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff;font-size:15pt}.hero{background:#0B3B36!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 0 30px}.card{margin-top:0}
 .noprint,.fbsend{display:none!important}section.sec,.card{box-shadow:none;break-inside:auto}.v,.u,.r,.d{break-inside:avoid}#cert{display:block;break-before:page}}
 </style></head><body>
 <header class="hero"><div class="wrap"><span class="tag">رسالة ختام المقرر إلى الأسرة</span>
@@ -95,7 +95,7 @@ document.getElementById('res').style.display='block';document.getElementById('pc
 document.getElementById('msg').textContent=pc>=75?'أثرٌ واضح، هنيئًا لكم ولابنكم/ابنتكم! استمروا في الحوار والقدوة.':pc>=40?'بداية مبشّرة؛ القيم تحتاج وقتًا وتكرارًا، وأنتم خير معين.':'كل غرس يحتاج صبرًا؛ أسبوع الأثر بداية جميلة لنزرع معًا.';
 var nm=v('nm')||'المتعلّم/ـة';document.getElementById('cn').textContent=nm;document.getElementById('cm').textContent=v('ms')?'«'+v('ms')+'» — الأسرة':'';document.getElementById('cert').style.display='block';
 document.getElementById('out').value=['رسالة الأثر للأسرة: '+C.course,'الاسم: '+nm,'الشعبة: '+(v('cl')||'—'),'الدرجة: '+got+' من '+of+' ('+pc+'%)','معرّف الدرس: '+C.id,'أسبوع الأثر: '+wn+' من 7',lines.join('\n'),'يفخر بـ: '+(v('pr')||'—'),'وعده: '+(v('pl')||'—'),'موقف لاحظته الأسرة: '+(v('mv')||'—'),'رسالة الأسرة: '+(v('ms')||'—'),'اقتراح: '+(v('sg')||'—')].concat(TC?['رمز المعلّم/ـة: '+TC]:[]).join('\n');
-document.getElementById('res').scrollIntoView({behavior:'smooth',block:'start'});};
+var txt=document.getElementById('out').value;document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(txt);document.getElementById('cp2').onclick=function(){try{navigator.clipboard.writeText(txt);this.textContent='تم النسخ ✓';}catch(e){}};document.getElementById('res').scrollIntoView({behavior:'smooth',block:'start'});};
 document.getElementById('wa').onclick=function(){var t=document.getElementById('out').value;if(t)window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');};
 document.getElementById('cp2').onclick=function(){var t=document.getElementById('out').value,m=document.getElementById('cpm');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){m.textContent='نُسخت الرسالة.'},function(){m.textContent='تعذّر النسخ؛ استعملوا زر واتساب.'});};
 })();
